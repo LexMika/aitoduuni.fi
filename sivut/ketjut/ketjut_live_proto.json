@@ -1,19 +1,17 @@
 {
-  "n": 23,
-  "updated": "2026-11-20",
-  "criterion": "eform∩vaali + Tutki-only legacy (kaikki vahvat)",
-  "model": "shelf+node-links+deep+dept-pills",
-  "n_eform": 16,
-  "n_tutki_only": 7,
-  "n_puolue": 18,
-  "n_lobby_panel": 46,
+  "n": 29,
+  "updated": "2026-12-01",
+  "criterion": "eform winner_y ∩ vaali tukija-Y (+ Tutki-only legacy)",
+  "model": "shelf+node-links+deep",
+  "n_eform": 23,
+  "n_tutki_only": 6,
   "chains": [
     {
       "source": "eform",
       "y": "2557856-2",
       "org": "Wihuri Oy",
       "top_buyer": "Haminan kaupunki",
-      "buyer_n": 6,
+      "buyer_n": 8,
       "buyers_top": [
         {
           "name": "Haminan kaupunki",
@@ -25,6 +23,14 @@
         },
         {
           "name": "Espoon kaupunki",
+          "n": 1
+        },
+        {
+          "name": "Iisalmen kaupunki",
+          "n": 1
+        },
+        {
+          "name": "Ammattiopisto Luovi Oy",
           "n": 1
         },
         {
@@ -55,12 +61,14 @@
       "sample_titles": [
         "Monitoimityökoneen hankinta katujen kunnossapitoon",
         "Kunnossapitokaluston lisälaitteiden hankinta",
-        "Kunnossapidon monitoimikone"
+        "Monitoimipyöräkone, Iisalmen kaupunki"
       ],
-      "notice_n": 7,
+      "notice_n": 9,
       "notice_ids": [
         "2024-017731",
         "2024-018218",
+        "2026-054139",
+        "2026-054746",
         "2026-057002",
         "2026-059127",
         "2026-060792",
@@ -83,11 +91,25 @@
           "awarded_value_eur": 1750000.0
         },
         {
+          "buyer": "Iisalmen kaupunki",
+          "title": "Monitoimipyöräkone, Iisalmen kaupunki",
+          "notice_id": "EF-54139",
+          "notice_number": "2026-054139",
+          "awarded_value_eur": 170900.0
+        },
+        {
+          "buyer": "Ammattiopisto Luovi Oy",
+          "title": "Käytetty kiinteistötraktori",
+          "notice_id": "EF-54746",
+          "notice_number": "2026-054746",
+          "awarded_value_eur": 80000.0
+        },
+        {
           "buyer": "Loviisan kaupunki",
           "title": "Kunnossapidon monitoimikone",
           "notice_id": "EF-57002",
           "notice_number": "2026-057002",
-          "awarded_value_eur": null
+          "awarded_value_eur": 176600.0
         },
         {
           "buyer": "Helsingin kaupunki",
@@ -159,12 +181,65 @@
           "title": "Vuoden 2027 äitiyspakkauksen tuotteiden hankinta",
           "notice_id": "EF-61197",
           "notice_number": "2026-061197",
-          "awarded_value_eur": null
+          "awarded_value_eur": 4518580.0
         }
       ],
       "elections": [
         "Eduskuntavaalit 2023",
         "Aluevaalit 2022"
+      ]
+    },
+    {
+      "source": "eform+tutki",
+      "y": "0687708-1",
+      "org": "Seepsula Oy",
+      "top_buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+      "buyer_n": 2,
+      "buyers_top": [
+        {
+          "name": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+          "n": 1
+        },
+        {
+          "name": "Espoon kaupunki",
+          "n": 1
+        }
+      ],
+      "spend_eur": 1589696.44,
+      "vaali_eur": 10000.0,
+      "candidates": [
+        "Pekka Toveri"
+      ],
+      "parties": [
+        "KOK"
+      ],
+      "sample_titles": [
+        "Hiekoitussepelin hankinta",
+        "Kiviainesten, kasvualustojen sekä kate- ja hakeaineiden hankinta 2026"
+      ],
+      "notice_n": 2,
+      "notice_ids": [
+        "2026-054238",
+        "2026-054548"
+      ],
+      "awards": [
+        {
+          "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+          "title": "Hiekoitussepelin hankinta",
+          "notice_id": "EF-54238",
+          "notice_number": "2026-054238",
+          "awarded_value_eur": 800000.0
+        },
+        {
+          "buyer": "Espoon kaupunki",
+          "title": "Kiviainesten, kasvualustojen sekä kate- ja hakeaineiden hankinta 2026",
+          "notice_id": "EF-54548",
+          "notice_number": "2026-054548",
+          "awarded_value_eur": 8300000.0
+        }
+      ],
+      "elections": [
+        "Europarlamenttivaalit 2024"
       ]
     },
     {
@@ -218,6 +293,101 @@
       ],
       "elections": [
         "Presidentinvaali 2024"
+      ]
+    },
+    {
+      "source": "eform",
+      "y": "0979684-2",
+      "org": "Eurosolid Oy",
+      "top_buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+      "buyer_n": 1,
+      "buyers_top": [
+        {
+          "name": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 7983.31,
+      "candidates": [
+        "Mika Niikko"
+      ],
+      "parties": [
+        "PS"
+      ],
+      "sample_titles": [
+        "Töhryjen, tarrojen ja luvattomien ilmoitusten poiston sekä pintojen suojauksen hankinta"
+      ],
+      "notice_n": 1,
+      "notice_ids": [
+        "2026-055514"
+      ],
+      "awards": [
+        {
+          "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+          "title": "Töhryjen, tarrojen ja luvattomien ilmoitusten poiston sekä pintojen suojauksen hankinta",
+          "notice_id": "EF-55514",
+          "notice_number": "2026-055514",
+          "awarded_value_eur": 4500000.0
+        }
+      ],
+      "elections": [
+        "Aluevaalit 2022",
+        "Eduskuntavaalit 2023"
+      ]
+    },
+    {
+      "source": "eform",
+      "y": "1777430-1",
+      "org": "KUMONI Oy",
+      "top_buyer": "Siilinjärven Ev.Lut.Seurakunta",
+      "buyer_n": 2,
+      "buyers_top": [
+        {
+          "name": "Siilinjärven Ev.Lut.Seurakunta",
+          "n": 1
+        },
+        {
+          "name": "Siilinjärven kunta",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 7505.88,
+      "candidates": [
+        "Karoliina Partanen"
+      ],
+      "parties": [
+        "KOK"
+      ],
+      "sample_titles": [
+        "Siilinjärven seurakuntatalon toimisto-osan korjauksen jaetun urakan rakennusurakka",
+        "Siilinjärven vanhan kansakoulurakennuksen \"Bunkkerin\" peruskorjausurakka"
+      ],
+      "notice_n": 2,
+      "notice_ids": [
+        "2026-051138",
+        "2026-061524"
+      ],
+      "awards": [
+        {
+          "buyer": "Siilinjärven Ev.Lut.Seurakunta",
+          "title": "Siilinjärven seurakuntatalon toimisto-osan korjauksen jaetun urakan rakennusurakka",
+          "notice_id": "EF-51138",
+          "notice_number": "2026-051138",
+          "awarded_value_eur": 838000.0
+        },
+        {
+          "buyer": "Siilinjärven kunta",
+          "title": "Siilinjärven vanhan kansakoulurakennuksen \"Bunkkerin\" peruskorjausurakka",
+          "notice_id": "EF-61524",
+          "notice_number": "2026-061524",
+          "awarded_value_eur": 1636500.0
+        }
+      ],
+      "elections": [
+        "Aluevaalit 2022",
+        "Eduskuntavaalit 2023"
       ]
     },
     {
@@ -315,6 +485,213 @@
     },
     {
       "source": "eform",
+      "y": "0524833-9",
+      "org": "Rakennusliike Pohjonen Oy",
+      "top_buyer": "Tuusulan kunnan kiinteistöt Oy",
+      "buyer_n": 1,
+      "buyers_top": [
+        {
+          "name": "Tuusulan kunnan kiinteistöt Oy",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 4000.0,
+      "candidates": [
+        "Karoliina Partanen"
+      ],
+      "parties": [
+        "KOK"
+      ],
+      "sample_titles": [
+        "Tuusulan kunnan kiinteistöt Oy:n uudisrakennuskohde, Tuuma kodit Kalliolinna"
+      ],
+      "notice_n": 1,
+      "notice_ids": [
+        "2026-053032"
+      ],
+      "awards": [
+        {
+          "buyer": "Tuusulan kunnan kiinteistöt Oy",
+          "title": "Tuusulan kunnan kiinteistöt Oy:n uudisrakennuskohde, Tuuma kodit Kalliolinna",
+          "notice_id": "EF-53032",
+          "notice_number": "2026-053032",
+          "awarded_value_eur": 4730600.0
+        }
+      ],
+      "elections": [
+        "Eduskuntavaalit 2023"
+      ]
+    },
+    {
+      "source": "eform",
+      "y": "0489197-1",
+      "org": "RAPinsto Oy",
+      "top_buyer": "Museovirasto",
+      "buyer_n": 1,
+      "buyers_top": [
+        {
+          "name": "Museovirasto",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 3300.0,
+      "candidates": [
+        "Timo Tervala"
+      ],
+      "parties": [
+        "KESK"
+      ],
+      "sample_titles": [
+        "Suomenlinnan C Iso Mustasaaren pohjoisrannan T-laiturin betoni-reunuksen korjaus ja törmäyssuojien uusiminen"
+      ],
+      "notice_n": 1,
+      "notice_ids": [
+        "2026-055102"
+      ],
+      "awards": [
+        {
+          "buyer": "Museovirasto",
+          "title": "Suomenlinnan C Iso Mustasaaren pohjoisrannan T-laiturin betoni-reunuksen korjaus ja törmäyssuojien uusiminen",
+          "notice_id": "EF-55102",
+          "notice_number": "2026-055102",
+          "awarded_value_eur": 138000.0
+        }
+      ],
+      "elections": [
+        "Aluevaalit 2025",
+        "Kuntavaalit 2025"
+      ]
+    },
+    {
+      "source": "eform",
+      "y": "9126694-6",
+      "org": "Lappset Group Oy",
+      "top_buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+      "buyer_n": 6,
+      "buyers_top": [
+        {
+          "name": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+          "n": 3
+        },
+        {
+          "name": "Espoon kaupunki",
+          "n": 2
+        },
+        {
+          "name": "Numera Palvelut Oy",
+          "n": 1
+        },
+        {
+          "name": "Keravan kaupunki",
+          "n": 1
+        },
+        {
+          "name": "Kirkkonummen kunta",
+          "n": 1
+        },
+        {
+          "name": "Salon kaupunki",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 3000.0,
+      "candidates": [
+        "Henna Virkkunen"
+      ],
+      "parties": [
+        "KOK"
+      ],
+      "sample_titles": [
+        "Ulkokuntosalilaitteiden ja ympäristökalusteiden hankinta",
+        "Ulkoleikkipaikka- ja ulkoliikuntavälineiden sekä kaupunkikalusteiden hankinta",
+        "Leikkikenttävälineet, puisto- ja ulkoliikuntakalusteet ja välineet sekä vuositarkastukset"
+      ],
+      "notice_n": 9,
+      "notice_ids": [
+        "2024-013488",
+        "2024-013491",
+        "2026-054105",
+        "2026-056003",
+        "2026-056491",
+        "2026-058205",
+        "2026-062405",
+        "2026-062407",
+        "2026-062944"
+      ],
+      "awards": [
+        {
+          "buyer": "Espoon kaupunki",
+          "title": "Ulkokuntosalilaitteiden ja ympäristökalusteiden hankinta",
+          "notice_id": "EF-13488",
+          "notice_number": "2024-013488",
+          "awarded_value_eur": 2250000.0
+        },
+        {
+          "buyer": "Espoon kaupunki",
+          "title": "Ulkoleikkipaikka- ja ulkoliikuntavälineiden sekä kaupunkikalusteiden hankinta",
+          "notice_id": "EF-13491",
+          "notice_number": "2024-013491",
+          "awarded_value_eur": 2100000.0
+        },
+        {
+          "buyer": "Numera Palvelut Oy",
+          "title": "Leikkikenttävälineet, puisto- ja ulkoliikuntakalusteet ja välineet sekä vuositarkastukset",
+          "notice_id": "EF-54105",
+          "notice_number": "2026-054105",
+          "awarded_value_eur": 5353750.0
+        },
+        {
+          "buyer": "Keravan kaupunki",
+          "title": "Leikki- ja ulkokuntoiluvälineet sekä kaupunkikalusteet 2026-2028 (+1+1)",
+          "notice_id": "EF-56003",
+          "notice_number": "2026-056003",
+          "awarded_value_eur": 10.0
+        },
+        {
+          "buyer": "Kirkkonummen kunta",
+          "title": "Ulkoleikkipaikkavälineiden, katu- ja puistokalusteiden hankinta",
+          "notice_id": "EF-56491",
+          "notice_number": "2026-056491",
+          "awarded_value_eur": 600000.0
+        },
+        {
+          "buyer": "Salon kaupunki",
+          "title": "Puistojen ja kiinteistöjen pihojen ulkoleikkivälineiden hankinta",
+          "notice_id": "EF-58205",
+          "notice_number": "2026-058205",
+          "awarded_value_eur": 1100000.0
+        },
+        {
+          "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+          "title": "Merikasarminpuiston ulkotilankalusteet 2026",
+          "notice_id": "EF-62405",
+          "notice_number": "2026-062405",
+          "awarded_value_eur": 13307.0
+        },
+        {
+          "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+          "title": "Vennynpuiston leikki- ja toimintavälineet",
+          "notice_id": "EF-62407",
+          "notice_number": "2026-062407",
+          "awarded_value_eur": 76742.35
+        },
+        {
+          "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+          "title": "Vennynpuiston turva- ja hiekkatekonurmi",
+          "notice_id": "EF-62944",
+          "notice_number": "2026-062944",
+          "awarded_value_eur": 23071.68
+        }
+      ],
+      "elections": [
+        "Europarlamenttivaalit 2024"
+      ]
+    },
+    {
+      "source": "eform",
       "y": "2189108-4",
       "org": "Cimson Koulutuspalvelut Oy",
       "top_buyer": "Kansaneläkelaitos",
@@ -382,46 +759,6 @@
     },
     {
       "source": "eform",
-      "y": "9126694-6",
-      "org": "Lappset Group Oy",
-      "top_buyer": "Salon kaupunki",
-      "buyer_n": 1,
-      "buyers_top": [
-        {
-          "name": "Salon kaupunki",
-          "n": 1
-        }
-      ],
-      "spend_eur": null,
-      "vaali_eur": 3000.0,
-      "candidates": [
-        "Henna Virkkunen"
-      ],
-      "parties": [
-        "KOK"
-      ],
-      "sample_titles": [
-        "Puistojen ja kiinteistöjen pihojen ulkoleikkivälineiden hankinta"
-      ],
-      "notice_n": 1,
-      "notice_ids": [
-        "2026-058205"
-      ],
-      "awards": [
-        {
-          "buyer": "Salon kaupunki",
-          "title": "Puistojen ja kiinteistöjen pihojen ulkoleikkivälineiden hankinta",
-          "notice_id": "EF-58205",
-          "notice_number": "2026-058205",
-          "awarded_value_eur": 1100000.0
-        }
-      ],
-      "elections": [
-        "Europarlamenttivaalit 2024"
-      ]
-    },
-    {
-      "source": "eform",
       "y": "2005785-6",
       "org": "Härmän Kuntoutus Oy",
       "top_buyer": "Folkpensionsanstalten",
@@ -433,7 +770,7 @@
         },
         {
           "name": "Kansaneläkelaitos",
-          "n": 2
+          "n": 6
         }
       ],
       "spend_eur": null,
@@ -449,17 +786,20 @@
         "Anpassningsträning för barn med med lindrigt eller medelsvårt autismspektrumtillstånd, familjekurser för barn,  tjänster på svenska",
         "Oras-rehabiliteringskurser för vuxna"
       ],
-      "notice_n": 9,
+      "notice_n": 12,
       "notice_ids": [
         "2024-014916",
         "2024-014924",
         "2024-014958",
         "2024-014959",
+        "2024-014965",
+        "2024-015640",
+        "2024-015643",
+        "2024-015661",
         "2024-015800",
         "2024-016439",
         "2024-016492",
-        "2024-016494",
-        "2026-060120"
+        "2024-016494"
       ],
       "awards": [
         {
@@ -467,35 +807,63 @@
           "title": "Anpassningsträning för barn med adhd, familjekurser för barn, tjänster på svenska",
           "notice_id": "EF-14916",
           "notice_number": "2024-014916",
-          "awarded_value_eur": null
+          "awarded_value_eur": 900000.0
         },
         {
           "buyer": "Folkpensionsanstalten",
           "title": "Anpassningsträning för barn med med lindrigt eller medelsvårt autismspektrumtillstånd, familjekurser för barn,  tjänster på svenska",
           "notice_id": "EF-14924",
           "notice_number": "2024-014924",
-          "awarded_value_eur": null
+          "awarded_value_eur": 700000.0
         },
         {
           "buyer": "Folkpensionsanstalten",
           "title": "Oras-rehabiliteringskurser för vuxna",
           "notice_id": "EF-14958",
           "notice_number": "2024-014958",
-          "awarded_value_eur": null
+          "awarded_value_eur": 660000.0
         },
         {
           "buyer": "Folkpensionsanstalten",
           "title": "Silmu-rehabiliteringskurser för vuxna",
           "notice_id": "EF-14959",
           "notice_number": "2024-014959",
-          "awarded_value_eur": null
+          "awarded_value_eur": 560000.0
+        },
+        {
+          "buyer": "Kansaneläkelaitos",
+          "title": "Silmu-kuntoutuskurssi aikuiselle",
+          "notice_id": "EF-14965",
+          "notice_number": "2024-014965",
+          "awarded_value_eur": 9160000.0
+        },
+        {
+          "buyer": "Kansaneläkelaitos",
+          "title": "Lievän ja keskivaikean autismikirjon häiriön sopeutumisvalmennus, lapsen perhekurssi",
+          "notice_id": "EF-15640",
+          "notice_number": "2024-015640",
+          "awarded_value_eur": 12900000.0
+        },
+        {
+          "buyer": "Kansaneläkelaitos",
+          "title": "ADHD-sopeutumisvalmennus, lapsen perhekurssi",
+          "notice_id": "EF-15643",
+          "notice_number": "2024-015643",
+          "awarded_value_eur": 27900000.0
+        },
+        {
+          "buyer": "Kansaneläkelaitos",
+          "title": "Oras-kuntoutuskurssi aikuiselle",
+          "notice_id": "EF-15661",
+          "notice_number": "2024-015661",
+          "awarded_value_eur": 7680000.0
         },
         {
           "buyer": "Folkpensionsanstalten",
           "title": "Parkurs för närståendevårdare, tjänster på svenska",
           "notice_id": "EF-15800",
           "notice_number": "2024-015800",
-          "awarded_value_eur": null
+          "awarded_value_eur": 700000.0
         },
         {
           "buyer": "Kansaneläkelaitos",
@@ -517,17 +885,51 @@
           "notice_id": "EF-16494",
           "notice_number": "2024-016494",
           "awarded_value_eur": 360000.0
-        },
-        {
-          "buyer": "Folkpensionsanstalten",
-          "title": "Anbudsförfrågan gällande vattenterapi inom Österbotten och Mellersta Österbotten",
-          "notice_id": "EF-60120",
-          "notice_number": "2026-060120",
-          "awarded_value_eur": 1100000.0
         }
       ],
       "elections": [
         "Eduskuntavaalit 2023"
+      ]
+    },
+    {
+      "source": "eform",
+      "y": "0909547-2",
+      "org": "Oy Lunden Ab Jalostaja",
+      "top_buyer": "Leijona Catering Oy",
+      "buyer_n": 1,
+      "buyers_top": [
+        {
+          "name": "Leijona Catering Oy",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 2000.0,
+      "candidates": [
+        "Ville Valkonen"
+      ],
+      "parties": [
+        "KOK"
+      ],
+      "sample_titles": [
+        "MRE puurojen hankinta"
+      ],
+      "notice_n": 1,
+      "notice_ids": [
+        "2026-062859"
+      ],
+      "awards": [
+        {
+          "buyer": "Leijona Catering Oy",
+          "title": "MRE puurojen hankinta",
+          "notice_id": "EF-62859",
+          "notice_number": "2026-062859",
+          "awarded_value_eur": 500000.0
+        }
+      ],
+      "elections": [
+        "Aluevaalit 2025",
+        "Kuntavaalit 2025"
       ]
     },
     {
@@ -563,11 +965,52 @@
           "title": "Käytetyt ajoneuvot Ammattiopisto Spesia Oy:lle",
           "notice_id": "EF-15274",
           "notice_number": "2024-015274",
-          "awarded_value_eur": null
+          "awarded_value_eur": 300000.0
         }
       ],
       "elections": [
         "Eduskuntavaalit 2023"
+      ]
+    },
+    {
+      "source": "eform",
+      "y": "2496307-1",
+      "org": "Suomen Prosessikemia Oy",
+      "top_buyer": "Sansia Oy",
+      "buyer_n": 1,
+      "buyers_top": [
+        {
+          "name": "Sansia Oy",
+          "n": 1
+        }
+      ],
+      "spend_eur": null,
+      "vaali_eur": 1907.76,
+      "candidates": [
+        "Kati Nummensalo"
+      ],
+      "parties": [
+        "KD"
+      ],
+      "sample_titles": [
+        "Vesilaitoskemikaalit, Kuopion Vesi Oy"
+      ],
+      "notice_n": 1,
+      "notice_ids": [
+        "2026-054611"
+      ],
+      "awards": [
+        {
+          "buyer": "Sansia Oy",
+          "title": "Vesilaitoskemikaalit, Kuopion Vesi Oy",
+          "notice_id": "EF-54611",
+          "notice_number": "2026-054611",
+          "awarded_value_eur": 2977500.0
+        }
+      ],
+      "elections": [
+        "Aluevaalit 2025",
+        "Kuntavaalit 2025"
       ]
     },
     {
@@ -694,9 +1137,13 @@
       "source": "eform",
       "y": "0721360-7",
       "org": "Netox Oy",
-      "top_buyer": "Certia Oy",
-      "buyer_n": 4,
+      "top_buyer": "Oulun yliopisto",
+      "buyer_n": 8,
       "buyers_top": [
+        {
+          "name": "Oulun yliopisto",
+          "n": 1
+        },
         {
           "name": "Certia Oy",
           "n": 1
@@ -712,6 +1159,18 @@
         {
           "name": "Helsingin Asumisoikeus Oy",
           "n": 1
+        },
+        {
+          "name": "Suomen evankelis-luterilainen kirkko",
+          "n": 1
+        },
+        {
+          "name": "Keskusrikospoliisi",
+          "n": 1
+        },
+        {
+          "name": "Jyväskylän yliopisto",
+          "n": 1
         }
       ],
       "spend_eur": null,
@@ -723,18 +1182,29 @@
         "KOK"
       ],
       "sample_titles": [
+        "AV-asennus-, suunnittelu- ja ohjelmointipalvelut",
         "Certian ICT-palvelut",
-        "Perustietotekniikan kokonaispalvelut",
-        "Perustietotekniikkapalvelut"
+        "Perustietotekniikan kokonaispalvelut"
       ],
-      "notice_n": 4,
+      "notice_n": 8,
       "notice_ids": [
+        "2024-014035",
         "2024-016775",
         "2024-016858",
         "2024-017358",
-        "2026-059356"
+        "2026-059356",
+        "2026-061878",
+        "2026-062295",
+        "2026-062358"
       ],
       "awards": [
+        {
+          "buyer": "Oulun yliopisto",
+          "title": "AV-asennus-, suunnittelu- ja ohjelmointipalvelut",
+          "notice_id": "EF-14035",
+          "notice_number": "2024-014035",
+          "awarded_value_eur": 4000000.0
+        },
         {
           "buyer": "Certia Oy",
           "title": "Certian ICT-palvelut",
@@ -762,6 +1232,27 @@
           "notice_id": "EF-59356",
           "notice_number": "2026-059356",
           "awarded_value_eur": 1034116.54
+        },
+        {
+          "buyer": "Suomen evankelis-luterilainen kirkko",
+          "title": "Tietokoneet 2023-2027 (DPS)",
+          "notice_id": "EF-61878",
+          "notice_number": "2026-061878",
+          "awarded_value_eur": 5205606.0
+        },
+        {
+          "buyer": "Keskusrikospoliisi",
+          "title": "JÄLKI-ILMOITUS: KESKUSRIKOSPOLIISI - Tietokoneet 2023-2027 (DPS) - ICT-tutkijoiden tehotyöasemat poliisilaitoksille",
+          "notice_id": "EF-62295",
+          "notice_number": "2026-062295",
+          "awarded_value_eur": 250000.0
+        },
+        {
+          "buyer": "Jyväskylän yliopisto",
+          "title": "Cisco CW-9172I -tukiasemat",
+          "notice_id": "EF-62358",
+          "notice_number": "2026-062358",
+          "awarded_value_eur": 84750.0
         }
       ],
       "elections": [
@@ -801,7 +1292,7 @@
           "title": "Juniper-konesalikytkimet",
           "notice_id": "EF-18846",
           "notice_number": "2025-018846",
-          "awarded_value_eur": null
+          "awarded_value_eur": 300000.0
         }
       ],
       "elections": [
@@ -812,9 +1303,13 @@
       "source": "eform",
       "y": "1465341-6",
       "org": "Cinia Oy",
-      "top_buyer": "Fintraffic Raide Oy",
-      "buyer_n": 4,
+      "top_buyer": "Päijät-Hämeen hyvinvointialue",
+      "buyer_n": 9,
       "buyers_top": [
+        {
+          "name": "Päijät-Hämeen hyvinvointialue",
+          "n": 1
+        },
         {
           "name": "Fintraffic Raide Oy",
           "n": 1
@@ -828,7 +1323,19 @@
           "n": 1
         },
         {
-          "name": "Turun yliopisto",
+          "name": "Seinäjoen kaupunki",
+          "n": 1
+        },
+        {
+          "name": "Työllisyysrahasto",
+          "n": 1
+        },
+        {
+          "name": "Länsi-Uudenmaan hyvinvointialue",
+          "n": 1
+        },
+        {
+          "name": "Valtioneuvoston kanslia",
           "n": 1
         }
       ],
@@ -841,18 +1348,30 @@
         "KOK"
       ],
       "sample_titles": [
+        "Päijät-Hämeen hyvinvointialue: ICT-asiantuntijapalveluiden puitejärjestely",
         "Kapasiteetinhallinnan kehitys 2024-2028 (2029)",
-        "Tietoliikennelaitteet ja palvelut 2024 – 2028 MKR (6215/2024)",
-        "Pelastustoimen Kivijalka-järjestelmän asiantuntijapalvelut"
+        "Tietoliikennelaitteet ja palvelut 2024 – 2028 MKR (6215/2024)"
       ],
-      "notice_n": 4,
+      "notice_n": 9,
       "notice_ids": [
+        "2024-013514",
         "2024-016597",
         "2024-017078",
         "2024-018105",
-        "2024-149865"
+        "2024-149865",
+        "2026-053135",
+        "2026-053508",
+        "2026-054651",
+        "2026-056115"
       ],
       "awards": [
+        {
+          "buyer": "Päijät-Hämeen hyvinvointialue",
+          "title": "Päijät-Hämeen hyvinvointialue: ICT-asiantuntijapalveluiden puitejärjestely",
+          "notice_id": "EF-13514",
+          "notice_number": "2024-013514",
+          "awarded_value_eur": 10000000.0
+        },
         {
           "buyer": "Fintraffic Raide Oy",
           "title": "Kapasiteetinhallinnan kehitys 2024-2028 (2029)",
@@ -875,11 +1394,39 @@
           "awarded_value_eur": 1181000.0
         },
         {
+          "buyer": "Seinäjoen kaupunki",
+          "title": "JÄLKI-ILMOITUS 25117 SOC-palvelu",
+          "notice_id": "EF-53135",
+          "notice_number": "2026-053135",
+          "awarded_value_eur": 375880.0
+        },
+        {
+          "buyer": "Työllisyysrahasto",
+          "title": "Työllisyysrahasto -  IT-konsultointi 2023-2028 (DPS) - Johtava arkkitehti",
+          "notice_id": "EF-53508",
+          "notice_number": "2026-053508",
+          "awarded_value_eur": 800000.0
+        },
+        {
+          "buyer": "Länsi-Uudenmaan hyvinvointialue",
+          "title": "JÄLKI-ILMOITUS: Asiantuntijatyön ja kehittämisen konsultointipalvelujen hankinta",
+          "notice_id": "EF-54651",
+          "notice_number": "2026-054651",
+          "awarded_value_eur": 6200000.0
+        },
+        {
+          "buyer": "Valtioneuvoston kanslia",
+          "title": "Valtioneuvoston kanslia -  IT-konsultointi 2023-2028 (DPS) - Toimintaympäristön seurannan alusta",
+          "notice_id": "EF-56115",
+          "notice_number": "2026-056115",
+          "awarded_value_eur": 292687.5
+        },
+        {
           "buyer": "Turun yliopisto",
           "title": "Turun yliopisto - Kuituvuokraus",
           "notice_id": "OLD-149865",
           "notice_number": "2024-149865",
-          "awarded_value_eur": null
+          "awarded_value_eur": 150000.0
         }
       ],
       "elections": [
@@ -891,10 +1438,14 @@
       "y": "1597850-3",
       "org": "Insta Advance Oy",
       "top_buyer": "Teknologian tutkimuskeskus VTT Oy",
-      "buyer_n": 2,
+      "buyer_n": 3,
       "buyers_top": [
         {
           "name": "Teknologian tutkimuskeskus VTT Oy",
+          "n": 1
+        },
+        {
+          "name": "Liikenteenohjausyhtiö Fintraffic Oy",
           "n": 1
         },
         {
@@ -912,11 +1463,13 @@
       ],
       "sample_titles": [
         "Tietosuojakonsultoinnin ja tietosuojavastaavan palvelut",
+        "Varautumisen ja valmiussuunnittelun asiantuntijapalvelut",
         "Safelink-salauslaitteiden hankinta"
       ],
-      "notice_n": 2,
+      "notice_n": 3,
       "notice_ids": [
         "2024-015608",
+        "2026-056463",
         "2026-058456"
       ],
       "awards": [
@@ -925,7 +1478,14 @@
           "title": "Tietosuojakonsultoinnin ja tietosuojavastaavan palvelut",
           "notice_id": "EF-15608",
           "notice_number": "2024-015608",
-          "awarded_value_eur": null
+          "awarded_value_eur": 350000.0
+        },
+        {
+          "buyer": "Liikenteenohjausyhtiö Fintraffic Oy",
+          "title": "Varautumisen ja valmiussuunnittelun asiantuntijapalvelut",
+          "notice_id": "EF-56463",
+          "notice_number": "2026-056463",
+          "awarded_value_eur": 900000.0
         },
         {
           "buyer": "Puolustusvoimien logistiikkalaitos",
@@ -989,24 +1549,6 @@
       ],
       "parties": [
         "SDP"
-      ],
-      "sample_titles": [],
-      "notice_n": null,
-      "elections": []
-    },
-    {
-      "source": "tutki",
-      "y": "0687708-1",
-      "org": "Seepsula Oy",
-      "top_buyer": "Stara-liikelaitos, Helsinki",
-      "buyer_n": 2,
-      "spend_eur": 1589696.44,
-      "vaali_eur": 10000.0,
-      "candidates": [
-        "Pekka Toveri"
-      ],
-      "parties": [
-        "KOK"
       ],
       "sample_titles": [],
       "notice_n": null,
