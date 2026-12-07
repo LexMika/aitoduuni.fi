@@ -1,20 +1,17 @@
 # AitoData
 
-> Julkinen tieto lähteineen: päätökset, hankinnat, rahoitus ja puuttuva data. Faktat tarkistettavissa. Emme tuomitse.
+> Eroja ja yhteyksiä julkisesta datasta: vaalituki, ketjut, löydöt ja puuttuva tieto. Lähde auki. Emme tuomitse.
 
-AitoData tiivistää Suomen julkisia lähteitä (Hilma, kuntapäätökset, rekisterit) löytökorteiksi.
+AitoData näyttää Suomen julkisesta datasta eroja ja yhteyksiä (Hilma, vaali-/puoluerahoitus, rekisterit).
 Jokainen väite linkitetty alkuperäiseen lähteeseen. Poikkeama ei ole syyte: tulkinta on lukijalla.
 
 ## Sivuston rakenne
 
 - [Etusivu](https://aitodata.fi/)
-- [Rahavirrat](https://aitodata.fi/rahavirrat/)
-- [Vaalituki](https://aitodata.fi/rahavirrat/vaalituki/)
-- [Puoluerahoitus](https://aitodata.fi/rahavirrat/puoluerahoitus/)
 - [Tutki lisää](https://aitodata.fi/kaiva/)
 - [Näin luet](https://aitodata.fi/nain-luet/)
 - [Perusteet](https://aitodata.fi/perusteet/)
-- [Tietoa](https://aitodata.fi/tietoa/)
+- [Info](https://aitodata.fi/tietoa/)
 - [Käyttöehdot](https://aitodata.fi/kayttoehdot/)
 - [Löydöt (lista)](https://aitodata.fi/sivut/loydot/)
 - [Puuttuva tieto](https://aitodata.fi/sivut/peito/)
