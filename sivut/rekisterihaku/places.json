@@ -1,0 +1,528 @@
+{
+  "by_source": {
+    "dynasty-paatokset": [
+      {
+        "slug": "asikkala",
+        "label": "Asikkala"
+      },
+      {
+        "slug": "askola",
+        "label": "Askola"
+      },
+      {
+        "slug": "espoo",
+        "label": "Espoo"
+      },
+      {
+        "slug": "eura",
+        "label": "Eura"
+      },
+      {
+        "slug": "eurajoki",
+        "label": "Eurajoki"
+      },
+      {
+        "slug": "forssa",
+        "label": "Forssa"
+      },
+      {
+        "slug": "haapajarvi",
+        "label": "Haapajärvi"
+      },
+      {
+        "slug": "haapavesi",
+        "label": "Haapavesi"
+      },
+      {
+        "slug": "hailuoto",
+        "label": "Hailuoto"
+      },
+      {
+        "slug": "harjavalta",
+        "label": "Harjavalta"
+      },
+      {
+        "slug": "heinola",
+        "label": "Heinola"
+      },
+      {
+        "slug": "hyrynsalmi",
+        "label": "Hyrynsalmi"
+      },
+      {
+        "slug": "ii",
+        "label": "Ii"
+      },
+      {
+        "slug": "iitti",
+        "label": "Iitti"
+      },
+      {
+        "slug": "inari",
+        "label": "Inari"
+      },
+      {
+        "slug": "joensuu",
+        "label": "Joensuu"
+      },
+      {
+        "slug": "joroinen",
+        "label": "Joroinen"
+      },
+      {
+        "slug": "joutsa",
+        "label": "Joutsa"
+      },
+      {
+        "slug": "juva",
+        "label": "Juva"
+      },
+      {
+        "slug": "jamsa",
+        "label": "Jämsä"
+      },
+      {
+        "slug": "kannus",
+        "label": "Kannus"
+      },
+      {
+        "slug": "karkkila",
+        "label": "Karkkila"
+      },
+      {
+        "slug": "kauniainen",
+        "label": "Kauniainen"
+      },
+      {
+        "slug": "kemi",
+        "label": "Kemi"
+      },
+      {
+        "slug": "kemijarvi",
+        "label": "Kemijärvi"
+      },
+      {
+        "slug": "keuruu",
+        "label": "Keuruu"
+      },
+      {
+        "slug": "kirkkonummi",
+        "label": "Kirkkonummi"
+      },
+      {
+        "slug": "kittila",
+        "label": "Kittilä"
+      },
+      {
+        "slug": "kokkola",
+        "label": "Kokkola"
+      },
+      {
+        "slug": "kontiolahti",
+        "label": "Kontiolahti"
+      },
+      {
+        "slug": "kuhmoinen",
+        "label": "Kuhmoinen"
+      },
+      {
+        "slug": "kuopio",
+        "label": "Kuopio"
+      },
+      {
+        "slug": "kuortane",
+        "label": "Kuortane"
+      },
+      {
+        "slug": "lahti",
+        "label": "Lahti"
+      },
+      {
+        "slug": "laukaa",
+        "label": "Laukaa"
+      },
+      {
+        "slug": "lempaala",
+        "label": "Lempäälä"
+      },
+      {
+        "slug": "liminka",
+        "label": "Liminka"
+      },
+      {
+        "slug": "liperi",
+        "label": "Liperi"
+      },
+      {
+        "slug": "loimaa",
+        "label": "Loimaa"
+      },
+      {
+        "slug": "lumijoki",
+        "label": "Lumijoki"
+      },
+      {
+        "slug": "muhos",
+        "label": "Muhos"
+      },
+      {
+        "slug": "mantsala",
+        "label": "Mäntsälä"
+      },
+      {
+        "slug": "naantali",
+        "label": "Naantali"
+      },
+      {
+        "slug": "nakkila",
+        "label": "Nakkila"
+      },
+      {
+        "slug": "nurmijarvi",
+        "label": "Nurmijärvi"
+      },
+      {
+        "slug": "orimattila",
+        "label": "Orimattila"
+      },
+      {
+        "slug": "orivesi",
+        "label": "Orivesi"
+      },
+      {
+        "slug": "oulainen",
+        "label": "Oulainen"
+      },
+      {
+        "slug": "paltamo",
+        "label": "Paltamo"
+      },
+      {
+        "slug": "parainen",
+        "label": "Parainen"
+      },
+      {
+        "slug": "parkano",
+        "label": "Parkano"
+      },
+      {
+        "slug": "porvoo",
+        "label": "Porvoo"
+      },
+      {
+        "slug": "pudasjarvi",
+        "label": "Pudasjärvi"
+      },
+      {
+        "slug": "punkalaidun",
+        "label": "Punkalaidun"
+      },
+      {
+        "slug": "pyhtaa",
+        "label": "Pyhtää"
+      },
+      {
+        "slug": "palkane",
+        "label": "Pälkäne"
+      },
+      {
+        "slug": "poytya",
+        "label": "Pöytyä"
+      },
+      {
+        "slug": "raahe",
+        "label": "Raahe"
+      },
+      {
+        "slug": "rantasalmi",
+        "label": "Rantasalmi"
+      },
+      {
+        "slug": "ranua",
+        "label": "Ranua"
+      },
+      {
+        "slug": "rautavaara",
+        "label": "Rautavaara"
+      },
+      {
+        "slug": "ristijarvi",
+        "label": "Ristijärvi"
+      },
+      {
+        "slug": "ruovesi",
+        "label": "Ruovesi"
+      },
+      {
+        "slug": "salo",
+        "label": "Salo"
+      },
+      {
+        "slug": "sastamala",
+        "label": "Sastamala"
+      },
+      {
+        "slug": "savonlinna",
+        "label": "Savonlinna"
+      },
+      {
+        "slug": "siikalatva",
+        "label": "Siikalatva"
+      },
+      {
+        "slug": "siilinjarvi",
+        "label": "Siilinjärvi"
+      },
+      {
+        "slug": "simo",
+        "label": "Simo"
+      },
+      {
+        "slug": "sipoo",
+        "label": "Sipoo"
+      },
+      {
+        "slug": "sotkamo",
+        "label": "Sotkamo"
+      },
+      {
+        "slug": "sulkava",
+        "label": "Sulkava"
+      },
+      {
+        "slug": "suomussalmi",
+        "label": "Suomussalmi"
+      },
+      {
+        "slug": "sysma",
+        "label": "Sysmä"
+      },
+      {
+        "slug": "sakyla",
+        "label": "Säkylä"
+      },
+      {
+        "slug": "tammela",
+        "label": "Tammela"
+      },
+      {
+        "slug": "toivakka",
+        "label": "Toivakka"
+      },
+      {
+        "slug": "tornio",
+        "label": "Tornio"
+      },
+      {
+        "slug": "tuusula",
+        "label": "Tuusula"
+      },
+      {
+        "slug": "tyrnava",
+        "label": "Tyrnävä"
+      },
+      {
+        "slug": "utajarvi",
+        "label": "Utajärvi"
+      },
+      {
+        "slug": "uusikaupunki",
+        "label": "Uusikaupunki"
+      },
+      {
+        "slug": "vaala",
+        "label": "Vaala"
+      },
+      {
+        "slug": "vihti",
+        "label": "Vihti"
+      },
+      {
+        "slug": "viitasaari",
+        "label": "Viitasaari"
+      },
+      {
+        "slug": "ylojarvi",
+        "label": "Ylöjärvi"
+      }
+    ],
+    "cloudnc-paatokset": [
+      {
+        "slug": "hollola",
+        "label": "Hollola"
+      },
+      {
+        "slug": "hameenkyro",
+        "label": "Hämeenkyrö"
+      },
+      {
+        "slug": "jyvaskyla",
+        "label": "Jyväskylä"
+      },
+      {
+        "slug": "jarvenpaa",
+        "label": "Järvenpää"
+      },
+      {
+        "slug": "kajaani",
+        "label": "Kajaani"
+      },
+      {
+        "slug": "kangasniemi",
+        "label": "Kangasniemi"
+      },
+      {
+        "slug": "kempele",
+        "label": "Kempele"
+      },
+      {
+        "slug": "lapua",
+        "label": "Lapua"
+      },
+      {
+        "slug": "mikkeli",
+        "label": "Mikkeli"
+      },
+      {
+        "slug": "mantyharju",
+        "label": "Mäntyharju"
+      },
+      {
+        "slug": "pori",
+        "label": "Pori"
+      },
+      {
+        "slug": "puumala",
+        "label": "Puumala"
+      },
+      {
+        "slug": "rovaniemi",
+        "label": "Rovaniemi"
+      },
+      {
+        "slug": "tampere",
+        "label": "Tampere"
+      }
+    ],
+    "ktweb-paatokset": [
+      {
+        "slug": "akaa",
+        "label": "Akaa"
+      },
+      {
+        "slug": "evijarvi",
+        "label": "Evijärvi"
+      },
+      {
+        "slug": "hausjarvi",
+        "label": "Hausjärvi"
+      },
+      {
+        "slug": "humppila",
+        "label": "Humppila"
+      },
+      {
+        "slug": "hameenlinna",
+        "label": "Hämeenlinna"
+      },
+      {
+        "slug": "ilmajoki",
+        "label": "Ilmajoki"
+      },
+      {
+        "slug": "janakkala",
+        "label": "Janakkala"
+      },
+      {
+        "slug": "kaarina",
+        "label": "Kaarina"
+      },
+      {
+        "slug": "kangasala",
+        "label": "Kangasala"
+      },
+      {
+        "slug": "karvia",
+        "label": "Karvia"
+      },
+      {
+        "slug": "keminmaa",
+        "label": "Keminmaa"
+      },
+      {
+        "slug": "kerava",
+        "label": "Kerava"
+      },
+      {
+        "slug": "kurikka",
+        "label": "Kurikka"
+      },
+      {
+        "slug": "kuusamo",
+        "label": "Kuusamo"
+      },
+      {
+        "slug": "loppi",
+        "label": "Loppi"
+      },
+      {
+        "slug": "muurame",
+        "label": "Muurame"
+      },
+      {
+        "slug": "nokia",
+        "label": "Nokia"
+      },
+      {
+        "slug": "oulu",
+        "label": "Oulu"
+      },
+      {
+        "slug": "petajavesi",
+        "label": "Petäjävesi"
+      },
+      {
+        "slug": "pieksamaki",
+        "label": "Pieksämäki"
+      },
+      {
+        "slug": "pirkkala",
+        "label": "Pirkkala"
+      },
+      {
+        "slug": "pukkila",
+        "label": "Pukkila"
+      },
+      {
+        "slug": "rauma",
+        "label": "Rauma"
+      },
+      {
+        "slug": "seinajoki",
+        "label": "Seinäjoki"
+      },
+      {
+        "slug": "valkeakoski",
+        "label": "Valkeakoski"
+      },
+      {
+        "slug": "vantaa",
+        "label": "Vantaa"
+      },
+      {
+        "slug": "varkaus",
+        "label": "Varkaus"
+      },
+      {
+        "slug": "ahtari",
+        "label": "Ähtäri"
+      }
+    ]
+  },
+  "counts": {
+    "dynasty-paatokset": 86,
+    "cloudnc-paatokset": 14,
+    "ktweb-paatokset": 28
+  },
+  "note": "Totuus = scraper CITY_* · UI dropdown"
+}

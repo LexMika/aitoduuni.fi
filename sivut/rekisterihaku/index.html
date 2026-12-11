@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rekisterihaku · AitoData (soft live)</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #101827;
+    --card: #121a2b;
+    --edge: #243149;
+    --edge-soft: #1c273a;
+    --text: #e8eef8;
+    --muted: #93a4bd;
+    --accent: #5b9fd4;
+    --ok: #3d9b6a;
+    --empty: #c9a227;
+    --error: #c45c5c;
+    --skipped: #7a8799;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #152238, var(--bg));
+    color: var(--text);
+    line-height: 1.45;
+  }
+  main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.1rem 3rem;
+  }
+  h1 { font-size: 1.45rem; margin: 0 0 0.35rem; }
+  .lede { color: var(--muted); margin: 0 0 1.25rem; max-width: 40rem; }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+  .shell {
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 1rem;
+    padding: 1.1rem 1.15rem 1.25rem;
+  }
+  label.block {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.35rem;
+  }
+  input[type="search"], input[type="number"] {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--edge);
+    background: #0a101c;
+    color: var(--text);
+    font: inherit;
+  }
+  .catalog {
+    margin: 1rem 0 0.25rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .catalog-families { gap: 0.75rem; }
+  .cat-family {
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    background: #0e1624;
+    overflow: hidden;
+  }
+  .cat-family-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.55rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cat-family-head:hover { background: #152033; }
+  .cat-family-title { font-weight: 650; letter-spacing: -0.01em; }
+  .cat-family-count {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-family-chevron {
+    color: var(--muted);
+    font-size: 0.85rem;
+    transition: transform 0.15s ease;
+  }
+  .cat-family[open] .cat-family-chevron { transform: rotate(90deg); }
+  .cat-family-body {
+    display: none;
+    padding: 1.4rem 0.85rem 1.05rem;
+    border-top: 1px solid var(--edge-soft);
+  }
+  .cat-family[open] .cat-family-body { display: grid; }
+  .cat-family-grid {
+    display: grid;
+    gap: 0.6rem;
+  }
+  @media (min-width: 720px) {
+    .cat-family-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .cat-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.45rem 0.55rem;
+    align-items: start;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid var(--edge-soft);
+    border-radius: 0.6rem;
+    background: #0a101c;
+  }
+  .cat-item a { color: var(--accent); }
+  .cat-meta { font-size: 0.82rem; color: var(--muted); }
+  .catalog-tools {
+    margin: 0.35rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .catalog-tools a { color: var(--accent); }
+  .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: end;
+    margin-top: 1rem;
+  }
+  .place-year-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    align-items: end;
+    margin-top: 0.85rem;
+  }
+  @media (max-width: 520px) {
+    .place-year-row { grid-template-columns: 1fr; }
+  }
+  .place-year-row .place-field { min-width: 0; }
+  .place-year-row .year-field { width: 6.5rem; flex: 0 0 auto; }
+  .row-actions .max-field { width: 3.6rem; flex: 0 0 auto; }
+  .row-actions .max-field select,
+  .place-year-row .year-field select {
+    width: 100%;
+    padding: 0.65rem 1.2rem 0.65rem 0.45rem;
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%2393a4bd' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.4rem center;
+    color: var(--text);
+    font: inherit;
+    color-scheme: dark;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .row-actions .max-field select option,
+  .place-year-row .year-field select option {
+    background: var(--bg);
+    color: var(--text);
+  }
+  .row-actions .max-field select:focus,
+  .place-year-row .year-field select:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  /* Paikka: custom lista (natiivi select-popup Linuxilla valkoinen) */
+  .place-picker {
+    position: relative;
+    margin: 0;
+  }
+  .place-picker-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.65rem 0.7rem 0.65rem 0.75rem;
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+  }
+  .place-picker-btn:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--edge));
+  }
+  .place-picker-btn:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  .place-picker-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .place-picker-btn .place-picker-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .place-picker-btn .place-picker-label.is-empty {
+    color: var(--muted);
+  }
+  .place-picker-btn .place-picker-chevron {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+  .place-picker-menu {
+    display: none;
+    position: absolute;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.3rem);
+    max-height: min(18rem, 55vh);
+    overflow: auto;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+  .place-picker.open .place-picker-menu {
+    display: block;
+  }
+  .place-picker-menu li {
+    margin: 0;
+  }
+  .place-picker-menu button {
+    width: 100%;
+    display: block;
+    margin: 0;
+    padding: 0.45rem 0.55rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+  }
+  .place-picker-menu button:hover,
+  .place-picker-menu button[aria-selected="true"] {
+    background: var(--panel);
+    color: var(--text);
+  }
+  .place-hint {
+    margin: 0.25rem 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  button {
+    border: 0;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.1rem;
+    font: inherit;
+    font-weight: 650;
+    background: var(--accent);
+    color: #061018;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .hae-busy {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .hae-busy[aria-busy="true"] { display: flex; }
+  .hae-busy .spin {
+    width: 0.95rem;
+    height: 0.95rem;
+    border: 2px solid #2a3d5c;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: hae-spin 0.7s linear infinite;
+  }
+  @keyframes hae-spin { to { transform: rotate(360deg); } }
+  .hint { margin: 0.85rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .summary { margin: 1rem 0 0.75rem; color: var(--muted); font-size: 0.92rem; }
+  .summary strong { color: var(--text); font-weight: 650; }
+  .info-box {
+    margin: 0 0 0.85rem; padding: 0.7rem 0.85rem; border-radius: 0.7rem;
+    border: 1px solid var(--edge); background: #0e1a2c; color: var(--muted);
+    font-size: 0.88rem; line-height: 1.45;
+  }
+  .csv-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--edge);
+  }
+  #results:empty::before {
+    content: "Ei tuloksia vielä. Valitse lähteet, kirjoita hakusana, paina Hae.";
+    display: block;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  #results { margin-top: 0.85rem; }
+  .sources { display: grid; gap: 1.25rem; }
+  .source-block {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 0.9rem;
+    overflow: hidden;
+  }
+  .source-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.55rem 1rem;
+    align-items: start;
+    padding: 1.05rem 1.15rem 1rem;
+    background: linear-gradient(180deg, #152033 0%, #121a2b 100%);
+    border-bottom: 1px solid var(--edge);
+  }
+  .source-body {
+    padding: 1.35rem 0 0.5rem;
+  }
+  .source-note + .source-body {
+    padding-top: 0.55rem;
+  }
+  @media (max-width: 720px) {
+    .source-head { grid-template-columns: 1fr; }
+  }
+  .source-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .source-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 650;
+    font-size: 0.82rem;
+  }
+  .status::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .st-ok { color: var(--ok); }
+  .st-empty { color: var(--empty); }
+  .st-error { color: var(--error); }
+  .st-skipped { color: var(--skipped); }
+  .source-note {
+    margin: 0;
+    padding: 0.85rem 1.1rem 0.8rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    background: #0d1524;
+    border-bottom: 1px solid var(--edge-soft);
+  }
+  .source-note strong { color: var(--text); font-weight: 600; }
+  .empty-body {
+    padding: 0.35rem 1.1rem 0.85rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  table.hits {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  table.hits th, table.hits td {
+    text-align: left;
+    padding: 0.7rem 1.1rem;
+    border-bottom: 1px solid var(--edge-soft);
+    vertical-align: top;
+  }
+  table.hits thead th {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+  .source-body > table.hits thead th {
+    padding-top: 0.45rem;
+  }
+  table.hits tr:last-child td { border-bottom: 0; }
+  table.hits thead th {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 650;
+    background: #0c1422;
+  }
+  table.hits .ref {
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    font-size: 0.84rem;
+  }
+  table.hits .hit-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    color: var(--muted, #6b7280);
+    font-weight: 400;
+  }
+  table.hits a.title {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid #35506e;
+  }
+  table.hits a.title:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  table.hits .muted { color: var(--muted); font-size: 0.86rem; }
+  table.hits a.soft { color: var(--accent); font-size: 0.84rem; }
+  .legal-note {
+    margin: 0.75rem 0 0.15rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    max-width: 40rem;
+  }
+  footer.site-legal {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.1rem 2.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  footer.site-legal a { color: var(--accent); }
+</style>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6200f14f6a234fc387fba19cced4edf8"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<main>
+  <div class="badge" id="parkki-badge">Parkki · ei Pages</div>
+  <h1>Rekisterihaku</h1>
+  <p class="lede" id="parkki-lede">Käyttöliittymä julkisten rekisterien API:hin. Live vasta kun painat Hae. Max = rivejä per lähde (5–50).</p>
+
+  <div class="shell">
+    <label class="block" for="q">Hakusanat</label>
+    <input id="q" type="search" placeholder="esim. Nokia tai 0112038-9" autocomplete="off">
+
+    <div class="place-year-row">
+      <div class="place-field">
+        <label class="block" for="place-btn">Paikka (kunta)</label>
+        <div class="place-picker" id="place-picker">
+          <input type="hidden" id="place" value="">
+          <button type="button" class="place-picker-btn" id="place-btn" disabled
+            aria-haspopup="listbox" aria-expanded="false"
+            title="Valitse kunta kuntaperheen whitelististä (Dynasty / CloudNC / KTWeb)">
+            <span class="place-picker-label is-empty" id="place-btn-label">— valitse kuntaperhe —</span>
+            <span class="place-picker-chevron" aria-hidden="true">▾</span>
+          </button>
+          <ul class="place-picker-menu" id="place-menu" role="listbox" hidden></ul>
+        </div>
+        <p class="place-hint" id="place-hint" hidden></p>
+      </div>
+      <div class="year-field">
+        <label class="block" for="year">Vuosi</label>
+        <select id="year" title="Rajaa arkistolähteitä (Finlex, MAO, FTS…). Ei vaikuta esim. PRH:ään.">
+          <option value="" selected>—</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="catalog" id="catalog" aria-label="Rekisterit"></div>
+
+    <div class="row-actions">
+      <div class="max-field">
+        <label class="block" for="max">Max / lähde</label>
+        <select id="max" title="Rivejä per lähde">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+      <button type="button" id="hae">Hae</button>
+      <button type="button" id="csv" class="csv-btn" disabled>Lataa kaikki CSV</button>
+    </div>
+    <p class="hae-busy" id="hae-busy" aria-busy="false" aria-live="polite">
+      <span class="spin" aria-hidden="true"></span>
+      <span id="hae-busy-text">Haetaan…</span>
+    </p>
+    <p class="hint">Hae → lähde-osiot · otsikko → tulkattu kortti (/kortti). Dynasty/CloudNC/KTWeb: valitse paikka listasta. Vuosi rajaa arkistoja. Max = rivit/lähde.</p>
+    <div class="summary" id="summary" hidden></div>
+    <p class="info-box" id="info-box" hidden></p>
+    <p class="legal-note" id="legal-result" hidden>Osumat ja peittorivit ovat lähteen vastauksia. AitoData ei takaa rekisterin sisältöä.</p>
+    <div id="results"></div>
+  </div>
+</main>
+<footer class="site-legal">
+  <p>Rekisterihaku ei ole viranomaispalvelu. Tiedot tulevat julkisista rekistereistä. Tarkista tärkeät asiat alkuperäisestä lähteestä.</p>
+  <p><a href="https://aitodata.fi/perusteet/" target="_blank" rel="noopener">Perusteet</a>
+    · <a href="https://aitodata.fi/ilmoita-virhe/?ref=rekisterihaku" target="_blank" rel="noopener">Ilmoita virhe</a></p>
+</footer>
+<script>
+const CATALOG_FALLBACK = [
+  { id: "stub", label: "Stub (demo)", live: true, url: "", note: "Paikallinen demo" },
+  { id: "prh-ytj", label: "PRH: yritystiedot (YTJ avoin API)", live: true, url: "https://avoindata.prh.fi/opendata-ytj-info/v3", note: "Oikea adapteri" },
+  { id: "hilma-tuore", label: "Hilma: tuoreet hankintailmoitukset", live: true, url: "https://www.hankintailmoitukset.fi/", note: "eformnotices live (parkki)" },
+  { id: "ted-notices", label: "TED: EU-hankintailmoitukset (FI)", live: true, url: "https://ted.europa.eu/", note: "Valtio/EU · q nimi / NNNNNN-YYYY · FI" },
+  { id: "dynasty-paatokset", label: "Dynasty: kunnan päätökset", live: true, url: "https://www.oncloudos.com/", note: "Paikka pakollinen", needs_place: true },
+  { id: "cloudnc-paatokset", label: "CloudNC: kunnan päätökset", live: true, url: "https://www.cloudnc.fi/", note: "Paikka pakollinen (Tampere, Pori…)", needs_place: true },
+  { id: "ktweb-paatokset", label: "KTWeb: kunnan päätökset", live: true, url: "https://www.tweb.fi/", note: "Paikka pakollinen (Vantaa, Kaarina, Humppila…)", needs_place: true },
+  { id: "helsinki-paatokset", label: "Helsinki: päätökset", live: true, url: "https://paatokset.hel.fi", note: "q hankinta / koulu · Elastic · ei paikkaa" },
+  { id: "turku-paatokset", label: "Turku: päätökset", live: true, url: "https://paatokset.turku.fi", note: "q hankinta / koulu · JSON · ei paikkaa" },
+  { id: "mao-paatokset", label: "Markkinaoikeus: ratkaisut", live: true, url: "https://www.markkinaoikeus.fi/ratkaisut/ratkaisujen-arkisto/", note: "Valtio · q hankinta / MAO:n/vuosi / vuosi" },
+  { id: "kkv-paatokset", label: "KKV: kilpailuasiat / hankintavalvonta", live: true, url: "https://www.kkv.fi/paatokset/kilpailuasiat/hankintojen-valvonta/", note: "Valtio · q hankinta / 2025 / diaari" },
+  { id: "finlex-ennakot", label: "Finlex: KKO/KHO ennakkopäätökset", live: true, url: "https://www.finlex.fi/fi/oikeuskaytanto/korkein-oikeus/ennakkopaatokset", note: "Valtio · q 2025 / KKO:2025:107 / kho 2024" },
+  { id: "avoimuus-rekisteri", label: "Avoimuusrekisteri: lobbauksen rekisteröidyt", live: true, url: "https://www.avoimuusrekisteri.fi/", note: "Valtio · q nimi / Y-tunnus / diaari" },
+  { id: "finlex-okv", label: "Finlex: oikeuskanslerin ratkaisut (OKV)", live: true, url: "https://www.finlex.fi/fi/viranomaiset/oikeuskansleri", note: "Valtio · q 2025 / OKV/… / asiasana" },
+  { id: "finlex-maarays", label: "Finlex: viranomaisten määräyskokoelmat", live: true, url: "https://www.finlex.fi/fi/viranomaiset/maarayskokoelmat", note: "Valtio · q energiavirasto / traficom 2024 / sähkö · PDF" },
+  { id: "finlex-saados", label: "Finlex: Suomen säädöskokoelma", live: true, url: "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma", note: "Valtio · q 2024 / 295/2024 / asiasana" },
+  { id: "kho-paatokset", label: "KHO: päätökset (kho.fi)", live: true, url: "https://www.kho.fi/kho-paatokset/", note: "Valtio · q 2026 / KHO:2026:98 / ulkomaalaisasia / muut" },
+  { id: "tutkihankintoja", label: "Tutkihankintoja: toimittajat (HNS)", live: true, url: "https://tutkihankintoja.fi/", note: "Valtio · q Nokia / Tampere / yrityksen nimi · Y lazy" },
+  { id: "maksukyvyttomyys", label: "Maksukyvyttömyysrekisteri (ORK)", live: true, url: "https://maksukyvyttomyysrekisteri.om.fi/", note: "Valtio · q nimi / Y-tunnus · extract lazy" },
+  { id: "vaali-rahoitus", label: "Vaalirahoitus (VTV rahoitusrivit)", live: true, url: "https://www.vaalirahoitusvalvonta.fi/", note: "Valtio · q tukija/ehdokas/Y · kaikki vaalit + ilmoitus-fallback" },
+  { id: "puolue-rahoitus", label: "Puoluerahoitus (VTV ajantasaiset)", live: true, url: "https://www.vaalirahoitusvalvonta.fi/fi/index/puoluerahoitus/", note: "Valtio · q tukija/puolue/Y/laina · tuki+lainat · 2023–2026" },
+  { id: "eduskunta-sidonnaisuudet", label: "Eduskunta: kansanedustajat + sidonnaisuudet", live: true, url: "https://avoindata.eduskunta.fi/", note: "Valtio · q nimi / puolue / sidonta / vaalipiiri" },
+  { id: "eduskunta-aanestykset", label: "Eduskunta: uusimmat äänestykset", live: true, url: "https://www.eduskunta.fi/", note: "q budjetti / hallitus · uusimmat" },
+  { id: "eu-transparency", label: "EU Transparency Register (FI)", live: true, url: "https://transparency-register.europa.eu/", note: "EU · q nimi / ID / kaupunki · FI ~400" },
+  { id: "pif-disclosure", label: "PIF: lääkeyhtiöiden TOV-julkaisut", live: true, url: "https://www.laaketeollisuus.fi/vastuullisuus/yhteistyon-avoimuus/jasenyritysten-julkaisemat-tiedot.html", note: "q yhtiö · kortti L1b+L1c · peitto 403/PDF-euro" },
+  { id: "kuntatalous-orgs", label: "Kuntatalous: kunnat/HVA Y-tunnukset (Valtiokonttori)", live: true, url: "https://www.valtiokonttori.fi/palvelut/valtionrahoitus-ja-talous/kuntatalous/", note: "q Y / nimi · ~470 · nimi Hilma-joinista" },
+  { id: "valtiokonttori-virastot", label: "Valtiokonttori: virastot / rahastot / liikelaitokset", live: true, url: "https://www.valtiokonttori.fi/", note: "q nimi / koodi / Y · ~180 · virastoilla harvoin Y" },
+  { id: "fimea-avoin", label: "Fimea: avoin data (indeksi + saatavuus)", live: true, url: "https://fimea.fi/tietoa_fimeasta/avoin-data", note: "q Teva / VNR / perusrekisteri · saatavuusrivit + indeksi" },
+  { id: "traficom-avoin", label: "Traficom: avoin data (curated)", live: true, url: "https://opendata.traficom.fi/swagger/docs/v13", note: "q Elisa / Yle / Toyota · Luvanhaltija + ajoneuvot" },
+  { id: "ema-avoin", label: "EMA: medicine data (indeksi + rivit)", live: true, url: "https://www.ema.europa.eu/en/medicines/download-medicine-data", note: "q Veklury / EMEA/H/C/… / shortage · medicines+shortages" },
+  { id: "varke-avoin", label: "Varke: avustukset/korkotuki (indeksi + purku)", live: true, url: "https://www.varke.fi/fi/tilastot-ja-julkaisut/valtion-tukema-asuntotuotanto/myonnetyt-korkotukilainat-ja-avustukset", note: "q Helsinki / purku / korkotuki · purku-XLSX + indeksi" },
+  { id: "lvv-avoin", label: "Valvira/LVV: alkoholi + ammatti (CKAN)", live: true, url: "https://avoindata.suomi.fi/data/organization/lupa-ja-valvontavirasto", note: "q Carusel / Helsinki / Y / lääkäri · luvat + tilastot" },
+  { id: "kela-avoin", label: "Kela: avoin data (indeksi + tilastot)", live: true, url: "https://avoindata.suomi.fi/data/organization/kela", note: "q Takuueläke / Helsinki / opintotuki Pori · tilastorivit" },
+  { id: "digitraffic-avoin", label: "Digitraffic: asemat/opasteet (curated)", live: true, url: "https://www.digitraffic.fi/", note: "q Espoo / Helsinki / rata / weather · curated" },
+  { id: "vayla-avoin", label: "Väylä: avoin data (CKAN-indeksi)", live: true, url: "https://avoindata.suomi.fi/data/organization/vaylavirasto", note: "q silta / rata / wfs / valaistus · indeksi" },
+  { id: "hankeikkuna", label: "Hankeikkuna: VNK hankkeet/henkilöt", live: true, url: "https://valtioneuvosto.fi/hankkeet", note: "q hanke / tunnus / sukunimi · API v2" },
+  { id: "tukes-avoin", label: "Tukes: avoin data (CKAN-indeksi)", live: true, url: "https://avoindata.suomi.fi/data/organization/turvallisuus-ja-kemikaalivirasto", note: "q kasvinsuojelu / kemikaali / json · indeksi" },
+  { id: "thl-avoin", label: "THL: avoin data (CKAN-indeksi)", live: true, url: "https://avoindata.suomi.fi/data/organization/terveyden-ja-hyvinvoinnin-laitos", note: "q terveys / turvallisuus / avoin data · indeksi" },
+  { id: "tyosuojelu", label: "Työsuojelu/AVI: toimivalta, uutiset, raportit", live: true, url: "https://tyosuojelu.fi/", note: "q velvoittava / käyttökiellot / raportti / 2025 · ei bulk-päätöksiä" },
+  { id: "eu-fts", label: "EU FTS: Financial Transparency (vuosi + FI)", live: true, url: "https://ec.europa.eu/budget/financial-transparency-system/", note: "q 2024 / fts / Nokia · vuosi + FI-rivit" },
+  { id: "mml-ogc", label: "MML: kiinteistö OGC (collections)", live: true, url: "https://www.maanmittauslaitos.fi/asioi-verkossa", note: "q kiinteistö / palsta · api-key" }
+];
+
+let lastPayload = null;
+const STORAGE_KEY = "rekisterihaku_last_v1";
+const OPEN_FAM_KEY = "rekisterihaku_open_families_v1";
+const MAX_PRESETS = [5, 10, 20, 50];
+const DEFAULT_MAX = 10;
+const WORKER_LOCAL = "http://127.0.0.1:8787";
+const WORKER_LIVE = "https://rekisterihaku-api.aitodata.workers.dev";
+
+function isPagesHost() {
+  const h = (location.hostname || "").toLowerCase();
+  return h === "aitodata.fi" || h.endsWith(".aitodata.fi") || h.endsWith(".github.io");
+}
+
+/** Haku-API: parkki origin · ?api=cf|live · ?api=worker (local) · täysi URL · localStorage · Pages→CF */
+function apiBase() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = (params.get("api") || localStorage.getItem("rekisterihaku_api_base") || "").trim();
+  if (raw === "parkki" || raw === "local") return "";
+  if (raw === "worker" || raw === "local-worker") return WORKER_LOCAL;
+  if (raw === "cf" || raw === "live") return WORKER_LIVE;
+  if (raw) return raw.replace(/\/$/, "");
+  // Soft-live Pages: ei lokal-API:a → CF Worker oletuksena
+  if (isPagesHost()) return WORKER_LIVE;
+  return "";
+}
+
+function searchUrl() {
+  const base = apiBase();
+  return base ? base + "/api/search" : "/api/search";
+}
+
+function usingWorkerApi() {
+  return !!apiBase();
+}
+
+function catalogForUi(catalog) {
+  const list = Array.isArray(catalog) ? catalog.slice() : [];
+  if (isPagesHost() || usingWorkerApi()) {
+    return list.filter((c) => c && c.id !== "stub");
+  }
+  return list;
+}
+
+function paintApiBadge() {
+  const badge = document.getElementById("parkki-badge");
+  const lede = document.getElementById("parkki-lede");
+  if (!badge) return;
+  if (isPagesHost()) {
+    badge.textContent = "Soft live · ei navissa";
+    if (lede) {
+      lede.textContent = "Haku menee CF-liveen. Ei paikallista API:a. Ei vielä päävalikossa (livetesti).";
+    }
+    return;
+  }
+  if (usingWorkerApi()) {
+    const base = apiBase();
+    const liveCf = /workers\.dev|aitodata\.fi/i.test(base);
+    badge.textContent = liveCf
+      ? "Parkki · CF live"
+      : "Parkki · Worker local";
+    if (lede) {
+      lede.textContent = liveCf
+        ? "Hae menee CF-liveen (" + base + "). Katalogi paikallinen. Kortit avautuvat live-sessiosta."
+        : "Hae menee paikalliseen Workeriin (" + base + "). Katalogi paikallinen. Käynnistä wrangler dev.";
+    }
+  } else {
+    badge.textContent = "Parkki · ei Pages";
+  }
+}
+const MAX_SOURCES_UI = 16;
+
+function fillYearOptions() {
+  const el = document.getElementById("year");
+  if (!el || el.dataset.filled === "1") return;
+  const nowY = new Date().getFullYear();
+  // pidä "—" ensimmäisenä; lisää ~12 viimeistä vuotta
+  for (let y = nowY; y >= nowY - 11; y -= 1) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = String(y);
+    el.appendChild(opt);
+  }
+  el.dataset.filled = "1";
+}
+
+function readYearValue(raw) {
+  if (raw == null || raw === "") return null;
+  const y = Number(raw);
+  if (!Number.isFinite(y)) return null;
+  const nowY = new Date().getFullYear();
+  if (y < 1990 || y > nowY + 1) return null;
+  return y;
+}
+const FAMILIES_FALLBACK = [
+  { id: "yritys", label: "Yritys / Y-tunnus", open_default: true },
+  { id: "hankinnat", label: "Hankinnat", open_default: true },
+  { id: "kunta", label: "Kunnan päätökset", open_default: false },
+  { id: "oikeus", label: "Oikeus / säädös", open_default: false },
+  { id: "politiikka", label: "Raha / politiikka", open_default: false },
+  { id: "terveys", label: "Terveys / lupa", open_default: false },
+  { id: "liikenne", label: "Liikenne / infra", open_default: false },
+  { id: "muu", label: "Muu valtio", open_default: false },
+  { id: "demo", label: "Demo", open_default: false }
+];
+const FAMILY_BY_ID = {
+  stub: "demo",
+  "prh-ytj": "yritys", tutkihankintoja: "yritys", maksukyvyttomyys: "yritys",
+  "kuntatalous-orgs": "yritys", "valtiokonttori-virastot": "yritys",
+  "hilma-tuore": "hankinnat", "ted-notices": "hankinnat",
+  "mao-paatokset": "hankinnat", "kkv-paatokset": "hankinnat",
+  "dynasty-paatokset": "kunta", "cloudnc-paatokset": "kunta",
+  "ktweb-paatokset": "kunta", "helsinki-paatokset": "kunta", "turku-paatokset": "kunta",
+  "finlex-ennakot": "oikeus", "finlex-okv": "oikeus", "finlex-maarays": "oikeus",
+  "finlex-saados": "oikeus", "kho-paatokset": "oikeus",
+  "vaali-rahoitus": "politiikka", "puolue-rahoitus": "politiikka",
+  "eduskunta-sidonnaisuudet": "politiikka", "eduskunta-aanestykset": "politiikka",
+  "avoimuus-rekisteri": "politiikka", "eu-transparency": "politiikka", "eu-fts": "politiikka",
+  "fimea-avoin": "terveys", "ema-avoin": "terveys", "pif-disclosure": "terveys",
+  "kela-avoin": "terveys", "thl-avoin": "terveys", "lvv-avoin": "terveys", "tukes-avoin": "terveys",
+  "traficom-avoin": "liikenne", "digitraffic-avoin": "liikenne",
+  "vayla-avoin": "liikenne", "mml-ogc": "liikenne",
+  hankeikkuna: "muu", "varke-avoin": "muu", tyosuojelu: "muu"
+};
+/** Lähteet joille paikkadropdown (CITY_*). */
+const PLACE_SOURCE_IDS = ["dynasty-paatokset", "cloudnc-paatokset", "ktweb-paatokset"];
+const PLACE_SOURCE_SHORT = {
+  "dynasty-paatokset": "Dynasty",
+  "cloudnc-paatokset": "CloudNC",
+  "ktweb-paatokset": "KTWeb"
+};
+/** @type {Record<string, Array<{slug:string,label:string}>>} */
+let PLACES_BY_SOURCE = {};
+
+function sourcesKey(sources) {
+  return (sources || []).map(String).join(",");
+}
+
+/** Vanha URL/session max (esim. 8) → lähin preset. */
+function snapMax(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v) || v < 1) return DEFAULT_MAX;
+  if (MAX_PRESETS.includes(v)) return v;
+  return MAX_PRESETS.reduce((best, p) =>
+    Math.abs(p - v) < Math.abs(best - v) ? p : best
+  );
+}
+
+function readUrlState() {
+  const sp = new URLSearchParams(location.search);
+  const rawMax = Number(sp.get("max") || 0) || null;
+  return {
+    q: sp.get("q") || "",
+    place: sp.get("place") || "",
+    sources: (sp.get("sources") || "").split(",").map((s) => s.trim()).filter(Boolean),
+    max: rawMax ? snapMax(rawMax) : null,
+    year: readYearValue(sp.get("year"))
+  };
+}
+
+function syncUrlFromCommand(cmd) {
+  const sp = new URLSearchParams();
+  const apiRaw = new URLSearchParams(location.search).get("api");
+  if (apiRaw) sp.set("api", apiRaw);
+  if (cmd.q) sp.set("q", cmd.q);
+  if (cmd.place) sp.set("place", cmd.place);
+  if (cmd.sources && cmd.sources.length) sp.set("sources", sourcesKey(cmd.sources));
+  const m = snapMax(cmd.max);
+  if (m !== DEFAULT_MAX) sp.set("max", String(m));
+  const y = readYearValue(cmd.year);
+  if (y) sp.set("year", String(y));
+  const qs = sp.toString();
+  const next = qs ? ("/?" + qs) : "/";
+  const cur = location.pathname + location.search;
+  if (cur !== next) history.replaceState({ rekisterihaku: 1 }, "", next);
+}
+
+function slimPayload(payload) {
+  const slim = JSON.parse(JSON.stringify(payload || {}));
+  (slim.rows || []).forEach((r) => { delete r._raw_json; });
+  return slim;
+}
+
+function saveLast(payload) {
+  lastPayload = payload;
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(slimPayload(payload)));
+  } catch (_) { /* quota */ }
+  syncUrlFromCommand(payload.command || {});
+}
+
+function loadStored() {
+  try {
+    return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+  } catch (_) {
+    return null;
+  }
+}
+
+function applyForm(cmd) {
+  if (!cmd) return;
+  fillYearOptions();
+  const qEl = document.getElementById("q");
+  const placeEl = document.getElementById("place");
+  const maxEl = document.getElementById("max");
+  const yearEl = document.getElementById("year");
+  if (qEl && cmd.q != null) qEl.value = cmd.q;
+  if (maxEl && cmd.max) maxEl.value = String(snapMax(cmd.max));
+  if (yearEl) {
+    const y = readYearValue(cmd.year);
+    yearEl.value = y ? String(y) : "";
+  }
+  const wanted = new Set(cmd.sources || []);
+  if (wanted.size) {
+    document.querySelectorAll("#catalog input.src-cb").forEach((cb) => {
+      cb.checked = wanted.has(cb.value);
+    });
+  }
+  refreshFamilyCounts();
+  refreshPlaceOptions(cmd.place != null ? cmd.place : (placeEl ? placeEl.value : ""));
+}
+
+function commandMatches(a, b) {
+  if (!a || !b) return false;
+  return String(a.q || "") === String(b.q || "")
+    && String(a.place || "") === String(b.place || "")
+    && sourcesKey(a.sources) === sourcesKey(b.sources);
+}
+
+function sourceFamily(c) {
+  return (c && (c.family || FAMILY_BY_ID[c.id])) || "muu";
+}
+
+function loadOpenFamilies(families) {
+  try {
+    const raw = sessionStorage.getItem(OPEN_FAM_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length) return new Set(arr.map(String));
+    }
+  } catch (_) { /* ignore */ }
+  return new Set((families || []).filter((f) => f.open_default).map((f) => f.id));
+}
+
+function saveOpenFamilies() {
+  const open = Array.from(document.querySelectorAll(".cat-family[open]"))
+    .map((el) => el.dataset.family)
+    .filter(Boolean);
+  try { sessionStorage.setItem(OPEN_FAM_KEY, JSON.stringify(open)); } catch (_) { /* ignore */ }
+}
+
+function makeCatItem(c, prefer) {
+  const wrap = document.createElement("label");
+  wrap.className = "cat-item";
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.className = "src-cb";
+  cb.value = c.id;
+  cb.checked = prefer ? prefer.has(c.id) : false;
+  cb.addEventListener("change", () => refreshFamilyCounts());
+  const body = document.createElement("div");
+  const title = document.createElement("div");
+  title.textContent = c.label + (c.live ? "" : " (ei live)");
+  const meta = document.createElement("div");
+  meta.className = "cat-meta";
+  meta.textContent = c.note || "";
+  if (c.url) {
+    meta.appendChild(document.createTextNode(" · "));
+    const a = document.createElement("a");
+    a.href = c.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "lähde";
+    a.addEventListener("click", (ev) => ev.stopPropagation());
+    meta.appendChild(a);
+  }
+  body.appendChild(title);
+  body.appendChild(meta);
+  wrap.appendChild(cb);
+  wrap.appendChild(body);
+  return wrap;
+}
+
+/** Vanha litteä lista — ?catalog=flat tai referenssi /malli/katalogi-littea */
+function renderCatalogFlat(catalog) {
+  const root = document.getElementById("catalog");
+  root.className = "catalog";
+  root.innerHTML = "";
+  const urlState = readUrlState();
+  const prefer = urlState.sources.length ? new Set(urlState.sources) : null;
+  catalog.forEach((c, i) => {
+    const item = makeCatItem(c, prefer);
+    if (!prefer) item.querySelector("input").checked = !!(c.live && i < 2);
+    root.appendChild(item);
+  });
+}
+
+function refreshFamilyCounts() {
+  document.querySelectorAll(".cat-family").forEach((fam) => {
+    const boxes = fam.querySelectorAll("input.src-cb");
+    const n = Array.from(boxes).filter((cb) => cb.checked).length;
+    const el = fam.querySelector(".cat-family-count");
+    if (el) el.textContent = n + "/" + boxes.length;
+  });
+  refreshPlaceOptions();
+}
+
+function closePlacePicker() {
+  const picker = document.getElementById("place-picker");
+  const btn = document.getElementById("place-btn");
+  const menu = document.getElementById("place-menu");
+  if (!picker) return;
+  picker.classList.remove("open");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+  if (menu) menu.hidden = true;
+}
+
+function setPlaceValue(slug, label) {
+  const hidden = document.getElementById("place");
+  const lab = document.getElementById("place-btn-label");
+  const val = String(slug || "");
+  if (hidden) hidden.value = val;
+  if (lab) {
+    if (val && label) {
+      lab.textContent = label;
+      lab.classList.remove("is-empty");
+    } else if (val) {
+      lab.textContent = val;
+      lab.classList.remove("is-empty");
+    } else {
+      lab.textContent = lab.dataset.empty || "— valitse kunta —";
+      lab.classList.add("is-empty");
+    }
+  }
+  closePlacePicker();
+}
+
+/** Paikkadropdown: union valituista Dynasty/CloudNC/KTWeb -listoista. */
+function refreshPlaceOptions(preferPlace) {
+  const hidden = document.getElementById("place");
+  const btn = document.getElementById("place-btn");
+  const menu = document.getElementById("place-menu");
+  const lab = document.getElementById("place-btn-label");
+  const hint = document.getElementById("place-hint");
+  if (!hidden || !btn || !menu || !lab) return;
+  const keep = (preferPlace != null && preferPlace !== "")
+    ? String(preferPlace)
+    : String(hidden.value || "");
+  const selected = selectedSources().filter((id) => PLACE_SOURCE_IDS.includes(id));
+  const bySlug = new Map();
+  selected.forEach((sid) => {
+    const rows = PLACES_BY_SOURCE[sid] || [];
+    const short = PLACE_SOURCE_SHORT[sid] || sid;
+    rows.forEach((r) => {
+      const slug = String(r.slug || "");
+      if (!slug) return;
+      const prev = bySlug.get(slug);
+      if (!prev) {
+        bySlug.set(slug, { slug, label: r.label || slug, families: [short] });
+      } else if (!prev.families.includes(short)) {
+        prev.families.push(short);
+      }
+    });
+  });
+  const rows = Array.from(bySlug.values()).sort((a, b) =>
+    String(a.label).localeCompare(String(b.label), "fi")
+  );
+  let emptyText = "— valitse kunta —";
+  let enabled = true;
+  if (!selected.length) {
+    emptyText = "— valitse kuntaperhe —";
+    enabled = false;
+  } else if (!rows.length) {
+    emptyText = "— ei kuntia listassa —";
+    enabled = false;
+  }
+  lab.dataset.empty = emptyText;
+  btn.disabled = !enabled;
+  menu.innerHTML = "";
+  const multi = selected.length > 1;
+  const addItem = (slug, text) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "option";
+    b.dataset.slug = slug;
+    b.textContent = text;
+    b.setAttribute("aria-selected", keep === slug ? "true" : "false");
+    b.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      setPlaceValue(slug, text);
+    });
+    li.appendChild(b);
+    menu.appendChild(li);
+  };
+  addItem("", emptyText);
+  rows.forEach((r) => {
+    const text = multi
+      ? (r.label + " (" + r.families.join(", ") + ")")
+      : r.label;
+    addItem(r.slug, text);
+  });
+  if (keep && bySlug.has(keep)) {
+    const r = bySlug.get(keep);
+    const text = multi
+      ? (r.label + " (" + r.families.join(", ") + ")")
+      : r.label;
+    setPlaceValue(keep, text);
+  } else {
+    setPlaceValue("", emptyText);
+    lab.textContent = emptyText;
+    lab.classList.add("is-empty");
+  }
+  if (!enabled) closePlacePicker();
+  if (hint) {
+    if (!selected.length) {
+      hint.hidden = true;
+      hint.textContent = "";
+    } else {
+      hint.hidden = false;
+      const names = selected.map((id) => PLACE_SOURCE_SHORT[id] || id).join(" + ");
+      hint.textContent = names + ": " + rows.length + " kuntaa";
+    }
+  }
+}
+
+function toggleFamilySources(familyEl, on) {
+  const boxes = Array.from(familyEl.querySelectorAll("input.src-cb"));
+  if (!on) {
+    boxes.forEach((cb) => { cb.checked = false; });
+    refreshFamilyCounts();
+    return;
+  }
+  const already = selectedSources().length;
+  let room = Math.max(0, MAX_SOURCES_UI - already);
+  boxes.forEach((cb) => {
+    if (cb.checked) return;
+    if (room <= 0) return;
+    cb.checked = true;
+    room -= 1;
+  });
+  refreshFamilyCounts();
+}
+
+function renderCatalog(catalog, families) {
+  const flat = new URLSearchParams(location.search).get("catalog") === "flat";
+  if (flat) {
+    renderCatalogFlat(catalog);
+    return;
+  }
+  const root = document.getElementById("catalog");
+  root.className = "catalog catalog-families";
+  root.innerHTML = "";
+  const fams = (families && families.length) ? families : FAMILIES_FALLBACK;
+  const urlState = readUrlState();
+  const prefer = urlState.sources.length ? new Set(urlState.sources) : null;
+  const byFam = {};
+  catalog.forEach((c) => {
+    const fid = sourceFamily(c);
+    (byFam[fid] || (byFam[fid] = [])).push(c);
+  });
+  const openSet = loadOpenFamilies(fams);
+  if (prefer) {
+    catalog.forEach((c) => {
+      if (prefer.has(c.id)) openSet.add(sourceFamily(c));
+    });
+  }
+  fams.forEach((f) => {
+    const items = byFam[f.id] || [];
+    if (!items.length) return;
+    const fam = document.createElement("div");
+    fam.className = "cat-family";
+    fam.dataset.family = f.id;
+    if (openSet.has(f.id)) fam.setAttribute("open", "");
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "cat-family-head";
+    const chev = document.createElement("span");
+    chev.className = "cat-family-chevron";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "▸";
+    const title = document.createElement("span");
+    title.className = "cat-family-title";
+    title.textContent = f.label;
+    const count = document.createElement("span");
+    count.className = "cat-family-count";
+    count.textContent = "0/" + items.length;
+    head.appendChild(chev);
+    head.appendChild(title);
+    head.appendChild(count);
+    head.addEventListener("click", () => {
+      if (fam.hasAttribute("open")) fam.removeAttribute("open");
+      else fam.setAttribute("open", "");
+      saveOpenFamilies();
+    });
+    head.addEventListener("dblclick", (ev) => {
+      ev.preventDefault();
+      const anyOff = items.some((_, i) => {
+        const cb = fam.querySelectorAll("input.src-cb")[i];
+        return cb && !cb.checked;
+      });
+      toggleFamilySources(fam, anyOff);
+    });
+    const body = document.createElement("div");
+    body.className = "cat-family-body";
+    const grid = document.createElement("div");
+    grid.className = "cat-family-grid";
+    items.forEach((c, i) => {
+      const item = makeCatItem(c, prefer);
+      if (!prefer) {
+        // oletus: PRH + Hilma (yritys/hankinnat ensimmäiset live)
+        const defIds = new Set(["prh-ytj", "hilma-tuore"]);
+        item.querySelector("input").checked = defIds.has(c.id);
+      }
+      grid.appendChild(item);
+    });
+    body.appendChild(grid);
+    fam.appendChild(head);
+    fam.appendChild(body);
+    root.appendChild(fam);
+  });
+  document.querySelectorAll(".catalog-tools").forEach((el) => el.remove());
+  const tools = document.createElement("p");
+  tools.className = "catalog-tools";
+  tools.innerHTML = 'Kaksoisklikkaa perhettä = valitse/tyhjennä (max ' + MAX_SOURCES_UI + ') · '
+    + '<a href="/malli/katalogi-littea">vanha litteä malli</a> · '
+    + '<a href="?catalog=flat">flat-tila</a>';
+  root.parentNode.insertBefore(tools, root.nextSibling);
+  refreshFamilyCounts();
+}
+
+function selectedSources() {
+  return Array.from(document.querySelectorAll("#catalog input.src-cb:checked"))
+    .map((el) => el.value);
+}
+
+function statusLabel(block) {
+  const st = block.status || "error";
+  const n = Number(block.hit_count || (block.rows || []).length || 0);
+  if (st === "ok") return "OK · " + n + " osumaa";
+  if (st === "empty") return "Ei osumia";
+  if (st === "skipped") return "Ohitettu";
+  return "Lähde ei vastannut";
+}
+
+function formatElapsed(ms) {
+  const n = Number(ms);
+  if (!Number.isFinite(n) || n < 0) return "";
+  if (n < 1000) return n + " ms";
+  return (n / 1000).toFixed(1).replace(/\.0$/, "") + " s";
+}
+
+function formatAnswered(iso) {
+  if (!iso) return "";
+  // 2026-11-30T09:04:12Z → lyhyt paikallinen näköinen leima (UTC merkitty)
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (!m) return iso;
+  return m[3] + "." + m[2] + ". " + m[4] + ":" + m[5] + " UTC";
+}
+
+function renderSourceBlock(block) {
+  const section = document.createElement("section");
+  section.className = "source-block";
+
+  const head = document.createElement("header");
+  head.className = "source-head";
+  const left = document.createElement("div");
+  const h2 = document.createElement("h2");
+  h2.className = "source-title";
+  h2.textContent = block.label || block.id || "Lähde";
+  left.appendChild(h2);
+  head.appendChild(left);
+
+  const meta = document.createElement("div");
+  meta.className = "source-meta";
+  const st = document.createElement("span");
+  st.className = "status st-" + (block.status || "error");
+  st.textContent = statusLabel(block);
+  meta.appendChild(st);
+  const elapsed = formatElapsed(block.elapsed_ms);
+  if (elapsed) {
+    const t = document.createElement("span");
+    t.textContent = "Haku " + elapsed;
+    meta.appendChild(t);
+  }
+  const answered = formatAnswered(block.answered_at);
+  if (answered) {
+    const a = document.createElement("span");
+    a.textContent = answered;
+    meta.appendChild(a);
+  }
+  head.appendChild(meta);
+  section.appendChild(head);
+
+  if (block.note) {
+    const note = document.createElement("p");
+    note.className = "source-note";
+    note.innerHTML = "<strong>" + escapeHtml(block.label || block.id || "Lähde") + ":</strong> " +
+      escapeHtml(block.note);
+    section.appendChild(note);
+  }
+
+  const hits = block.rows || [];
+  if (!hits.length) {
+    if ((block.status || "") === "ok") {
+      const body = document.createElement("div");
+      body.className = "source-body";
+      const empty = document.createElement("div");
+      empty.className = "empty-body";
+      empty.textContent = "Ei tulosrivejä.";
+      body.appendChild(empty);
+      section.appendChild(body);
+    }
+    return section;
+  }
+
+  /** Lista: 1. osapuoli (+N muuta). Kortilla säilyy koko arvo. */
+  function formatOstajaList(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "—";
+    const parts = s.split(";").map((p) => p.trim()).filter(Boolean);
+    if (parts.length <= 1) return s;
+    const rest = parts.length - 1;
+    return parts[0] + " (+" + rest + " muuta)";
+  }
+
+  /** Listasarake: luonnollinen label lähteen mukaan (sama logiikka kuin schema.party_label_for_source). */
+  function partyColumnLabel(sourceId) {
+    const s = String(sourceId || "").toLowerCase();
+    const rules = [
+      ["hilma", "Ostaja"], ["ted", "Ostaja"], ["tutki", "Ostaja"], ["hankinta", "Ostaja"],
+      ["vaali", "Tukija"], ["puolue", "Tukija"],
+      ["helsinki-paatokset", "Organisaatio"], ["turku-paatokset", "Organisaatio"],
+      ["dynasty", "Organisaatio"], ["cloudnc", "Organisaatio"], ["ktweb", "Organisaatio"],
+      ["mao", "Asianosainen"], ["kkv", "Asianosainen"],
+      ["maksukyvyttomyys", "Velallinen"], ["ork", "Velallinen"],
+      ["avoimuus", "Rekisteröity"],
+      ["eu-transparency", "Organisaatio"], ["eu-fts", "Edunsaaja"], ["fts", "Edunsaaja"],
+      ["eduskunta-sidonnaisuudet", "Kansanedustaja"], ["eduskunta-aanestykset", "Istunto"],
+      ["hankeikkuna", "Nimi"],
+      ["prh", "Yritys"], ["pif", "Yritys"], ["fimea", "Yritys"], ["ema", "Yritys"],
+      ["traficom", "Luvanhaltija"], ["lvv", "Luvanhaltija"],
+      ["digitraffic", "Kohde"], ["vayla", "Omistaja"], ["mml", "Alue"],
+      ["varke", "Saaja"], ["kela", "Kohde"],
+      ["kuntatalous", "Organisaatio"], ["valtiokonttori", "Virasto"],
+      ["tukes", "Valmiste"], ["thl", "Aineisto"], ["tyosuojelu", "Aihe"],
+      ["finlex", "Osapuoli"], ["kho", "Osapuoli"]
+    ];
+    for (let i = 0; i < rules.length; i++) {
+      if (s.indexOf(rules[i][0]) >= 0) return rules[i][1];
+    }
+    return "Osapuoli";
+  }
+
+  const table = document.createElement("table");
+  table.className = "hits";
+  const showOstaja = hits.some((r) => r.ostaja || r.tukija);
+  const partyLabel = partyColumnLabel(block.id || (hits[0] && hits[0].source) || "");
+  table.innerHTML = showOstaja
+    ? "<thead><tr><th>Rivi</th><th>Otsikko</th><th>" + partyLabel + "</th><th>Milloin</th><th>Avain</th></tr></thead>"
+    : "<thead><tr><th>Rivi</th><th>Otsikko</th><th>Milloin</th><th>Avain</th></tr></thead>";
+  const tbody = document.createElement("tbody");
+  hits.forEach((r, i) => {
+    const tr = document.createElement("tr");
+    const tdRef = document.createElement("td");
+    tdRef.className = "ref";
+    tdRef.textContent = "R" + (i + 1);
+    tr.appendChild(tdRef);
+
+    const tdTitle = document.createElement("td");
+    const title = document.createElement("a");
+    title.className = "title";
+    title.textContent = r.title || "(ei otsikkoa)";
+    title.href = "#"; // absoluuttinen /kortti?rivi= asetetaan renderResultsissä
+    tdTitle.appendChild(title);
+    // CloudNC: listassa hakuosuma, alla dokumentin h1 jos eri
+    const docTitle = (r.document_title || "").trim();
+    const listTitle = (r.title || "").trim();
+    if (docTitle && listTitle && docTitle.toLowerCase() !== listTitle.toLowerCase()) {
+      const sub = document.createElement("span");
+      sub.className = "hit-sub";
+      sub.textContent = docTitle;
+      tdTitle.appendChild(sub);
+    }
+    tr.appendChild(tdTitle);
+
+    if (showOstaja) {
+      const tdOst = document.createElement("td");
+      tdOst.className = "muted";
+      const full = String(r.ostaja || r.tukija || "").trim();
+      tdOst.textContent = formatOstajaList(full);
+      if (full.indexOf(";") >= 0) {
+        tdOst.title = full; // hover = koko lista
+      }
+      tr.appendChild(tdOst);
+    }
+
+    const tdWhen = document.createElement("td");
+    tdWhen.className = "muted";
+    tdWhen.textContent = r.when || "—";
+    tr.appendChild(tdWhen);
+
+    const tdKey = document.createElement("td");
+    tdKey.className = "muted";
+    tdKey.textContent = r.key || "—";
+    if (r.url) {
+      tdKey.appendChild(document.createTextNode(" · "));
+      const a = document.createElement("a");
+      a.className = "soft";
+      a.href = r.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "lähde";
+      tdKey.appendChild(a);
+    }
+    tr.appendChild(tdKey);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  const body = document.createElement("div");
+  body.className = "source-body";
+  body.appendChild(table);
+  section.appendChild(body);
+  return section;
+}
+
+function renderResults(payload) {
+  saveLast(payload);
+  const summary = document.getElementById("summary");
+  const infoBox = document.getElementById("info-box");
+  const legal = document.getElementById("legal-result");
+  const results = document.getElementById("results");
+  const csvBtn = document.getElementById("csv");
+  const allRows = payload.rows || [];
+  const blocks = payload.sources || [];
+  const hitCount = blocks.reduce((n, b) => n + (b.rows || []).length, 0);
+  const totalMs = blocks.reduce((n, b) => n + (Number(b.elapsed_ms) || 0), 0);
+
+  summary.hidden = false;
+  if (legal) legal.hidden = false;
+  summary.innerHTML =
+    "Haku: <strong>" + escapeHtml((payload.command && payload.command.q) || "—") + "</strong>" +
+    ((payload.command && payload.command.place) ? (" · Paikka: <strong>" + escapeHtml(payload.command.place) + "</strong>") : "") +
+    ((payload.command && payload.command.year) ? (" · Vuosi: <strong>" + escapeHtml(String(payload.command.year)) + "</strong>") : "") +
+    " · Lähteitä: <strong>" + blocks.length + "</strong>" +
+    " · Osumia: <strong>" + hitCount + "</strong>" +
+    (totalMs ? " · Kesto: <strong>" + escapeHtml(formatElapsed(totalMs)) + "</strong>" : "") +
+    (payload.ok ? "" : " · <span class=\"st-error\">" + escapeHtml(payload.reason || "fail") + "</span>");
+
+  if (infoBox) {
+    infoBox.hidden = false;
+    infoBox.textContent =
+      "Kortilla näkyy lähteen palauttama data. Jos jotain ei näy, sitä ei tullut rekisteristä. " +
+      "Sanahaku ei ole tarkka: lähde voi osua merkkijonoon (ei “ymmärtävä” haku). " +
+      "Haku voi kestää: odotus tulee rekisterien omasta tahdista, ei AitoDatasta.";
+  }
+
+  csvBtn.disabled = allRows.filter((r) => (r.status || "") === "ok").length === 0;
+  results.innerHTML = "";
+
+  if (!blocks.length) {
+    if (!payload.ok) {
+      const p = document.createElement("p");
+      p.className = "hint";
+      p.textContent = payload.reason === "empty_q"
+        ? "Kirjoita hakusana."
+        : (payload.reason === "no_sources" ? "Valitse vähintään yksi lähde." : (payload.reason || "Haku epäonnistui."));
+      results.appendChild(p);
+    }
+    return;
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "sources";
+
+  const absByKey = new Map();
+  allRows.forEach((r, i) => {
+    absByKey.set(String(r.source) + "\0" + String(r.key) + "\0" + String(r.title), i);
+  });
+
+  const workerSid = (usingWorkerApi() && payload && payload.session_id)
+    ? String(payload.session_id)
+    : "";
+  const backHref = location.href;
+
+  blocks.forEach((block) => {
+    const section = renderSourceBlock(block);
+    section.querySelectorAll("table.hits tbody tr").forEach((tr, i) => {
+      const row = (block.rows || [])[i];
+      if (!row) return;
+      const a = tr.querySelector("a.title");
+      if (!a) return;
+      const key = String(row.source) + "\0" + String(row.key) + "\0" + String(row.title);
+      const idx = absByKey.has(key) ? absByKey.get(key) : 0;
+      if (workerSid) {
+        a.href = apiBase()
+          + "/kortti?sid=" + encodeURIComponent(workerSid)
+          + "&rivi=" + encodeURIComponent(String(idx))
+          + "&back=" + encodeURIComponent(backHref);
+      } else {
+        a.href = "/kortti?rivi=" + encodeURIComponent(String(idx));
+      }
+    });
+    wrap.appendChild(section);
+  });
+  results.appendChild(wrap);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+}
+
+function toCsv(rows) {
+  // LibreOffice FI: ;-erotin + UTF-8 BOM + CRLF · solussa ei rivinvaihtoja
+  const fields = ["source", "key", "title", "when", "url", "status"];
+  const labels = ["Lähde", "Avain", "Otsikko", "Milloin", "URL", "Tila"];
+  const esc = (v) => {
+    let s = String(v ?? "").replace(/\r\n/g, " ").replace(/[\r\n]+/g, " ");
+    s = s.replace(/[ \t]{2,}/g, " ").trim();
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  let list = (rows || []).filter((r) => (r.status || "") === "ok");
+  if (!list.length) list = rows || [];
+  const lines = [labels.join(";")];
+  list.forEach((r) => lines.push(fields.map((f) => esc(r[f])).join(";")));
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
+}
+
+async function runSearch(opts) {
+  fillYearOptions();
+  const q = (opts && opts.q != null) ? opts.q : document.getElementById("q").value.trim();
+  const placeEl = document.getElementById("place");
+  const place = (opts && opts.place != null)
+    ? opts.place
+    : (placeEl ? placeEl.value.trim() : "");
+  const yearEl = document.getElementById("year");
+  const year = (opts && Object.prototype.hasOwnProperty.call(opts, "year"))
+    ? readYearValue(opts.year)
+    : readYearValue(yearEl ? yearEl.value : "");
+  const sources = (opts && opts.sources) ? opts.sources : selectedSources();
+  const max = snapMax((opts && opts.max) ? opts.max : document.getElementById("max").value);
+  const btn = document.getElementById("hae");
+  const busy = document.getElementById("hae-busy");
+  const busyText = document.getElementById("hae-busy-text");
+  const nSrc = (sources && sources.length) ? sources.length : 0;
+  btn.disabled = true;
+  if (busy) {
+    busy.setAttribute("aria-busy", "true");
+    if (busyText) {
+      busyText.textContent = nSrc
+        ? ("Haetaan " + nSrc + " lähteestä…")
+        : "Haetaan…";
+    }
+  }
+  const t0 = Date.now();
+  const body = { q, place, sources, max };
+  if (year) body.year = year;
+  try {
+    const res = await fetch(searchUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const payload = await res.json();
+    if (usingWorkerApi() && payload && typeof payload === "object") {
+      payload.api_backend = apiBase();
+      if (payload.command && typeof payload.command === "object") {
+        payload.command.api = "worker";
+      }
+      // Kortti /kortti?rivi= lukee parkki last.json — synkaa Worker-tulos sinne
+      try {
+        await fetch("/api/remember", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_err) {
+        /* kortti voi failata; lista silti näkyy */
+      }
+    }
+    renderResults(payload);
+  } catch (err) {
+    const hint = usingWorkerApi()
+      ? ("Worker: " + apiBase() + " (wrangler dev --local) · ")
+      : "run_haku.py --serve · ";
+    renderResults({
+      ok: false,
+      reason: "ui_fetch_failed",
+      command: { q, place, sources, max, year },
+      summary: { ok: 0, empty: 0, error: 1, skipped: 0 },
+      rows: [{
+        source: "ui",
+        key: "error",
+        title: "Hae vaatii API:n: " + hint + err,
+        when: "",
+        url: "",
+        status: "error"
+      }]
+    });
+  } finally {
+    btn.disabled = false;
+    if (busy) {
+      const sec = ((Date.now() - t0) / 1000).toFixed(1);
+      if (busyText) busyText.textContent = "Valmis (" + sec + " s)";
+      busy.setAttribute("aria-busy", "false");
+    }
+  }
+}
+
+async function restoreHaku() {
+  fillYearOptions();
+  const urlState = readUrlState();
+  const stored = loadStored();
+  const urlHas = !!(urlState.q || urlState.place || urlState.sources.length || urlState.year);
+  if (urlHas) {
+    applyForm({
+      q: urlState.q,
+      place: urlState.place,
+      year: urlState.year != null ? urlState.year : (stored && stored.command && stored.command.year),
+      sources: urlState.sources.length ? urlState.sources : ((stored && stored.command && stored.command.sources) || []),
+      max: snapMax(urlState.max || (stored && stored.command && stored.command.max) || DEFAULT_MAX)
+    });
+    const storedOkForWorker = !usingWorkerApi() || !!(stored && stored.session_id);
+    if (stored && storedOkForWorker && commandMatches(stored.command, {
+      q: urlState.q,
+      place: urlState.place,
+      sources: urlState.sources.length ? urlState.sources : (stored.command.sources || [])
+    }) && readYearValue(stored.command && stored.command.year) === readYearValue(urlState.year)) {
+      renderResults(stored);
+      return;
+    }
+    if (urlState.q) {
+      await runSearch({
+        q: urlState.q,
+        place: urlState.place,
+        year: urlState.year,
+        sources: selectedSources(),
+        max: snapMax(urlState.max || DEFAULT_MAX)
+      });
+    }
+    return;
+  }
+  if (stored && stored.command) {
+    applyForm(stored.command);
+    renderResults(stored);
+  }
+}
+
+async function loadPlacesJson() {
+  try {
+    const res = await fetch(new URL("places.json", location.href).toString());
+    if (!res.ok) return;
+    const data = await res.json();
+    const by = (data.places && data.places.by_source) || data.by_source;
+    if (by && typeof by === "object") PLACES_BY_SOURCE = by;
+  } catch (_) {
+    /* kuntapaikat vain Dynasty/CloudNC/KTWeb — ilman JSON:ää place-dropdown tyhjä */
+  }
+}
+
+async function loadCatalog() {
+  fillYearOptions();
+  try {
+    const res = await fetch("/api/catalog");
+    if (!res.ok) throw new Error("catalog http");
+    const data = await res.json();
+    if (data.places && data.places.by_source) {
+      PLACES_BY_SOURCE = data.places.by_source;
+    } else {
+      await loadPlacesJson();
+    }
+    renderCatalog(
+      catalogForUi(data.catalog || CATALOG_FALLBACK),
+      data.families || FAMILIES_FALLBACK
+    );
+  } catch (_) {
+    await loadPlacesJson();
+    renderCatalog(catalogForUi(CATALOG_FALLBACK), FAMILIES_FALLBACK);
+  }
+  refreshPlaceOptions();
+  await restoreHaku();
+}
+
+document.getElementById("hae").addEventListener("click", () => { runSearch(); });
+
+(function wirePlacePicker() {
+  const picker = document.getElementById("place-picker");
+  const btn = document.getElementById("place-btn");
+  const menu = document.getElementById("place-menu");
+  if (!picker || !btn || !menu) return;
+  btn.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    if (btn.disabled) return;
+    const open = !picker.classList.contains("open");
+    if (open) {
+      picker.classList.add("open");
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+    } else {
+      closePlacePicker();
+    }
+  });
+  document.addEventListener("click", (ev) => {
+    if (!picker.classList.contains("open")) return;
+    if (picker.contains(ev.target)) return;
+    closePlacePicker();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closePlacePicker();
+  });
+})();
+
+window.addEventListener("pageshow", (ev) => {
+  if (!ev.persisted) return;
+  const stored = loadStored();
+  if (stored && stored.command) {
+    applyForm(stored.command);
+    renderResults(stored);
+  }
+});
+
+document.getElementById("csv").addEventListener("click", () => {
+  if (!lastPayload || !(lastPayload.rows || []).length) return;
+  const blob = new Blob([toCsv(lastPayload.rows)], {
+    type: "text/csv;charset=utf-8"
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "rekisterihaku.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+paintApiBadge();
+loadCatalog();
+</script>
+</body>
+</html>

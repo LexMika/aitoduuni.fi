@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /sivut/rekisterihaku/
 
 Sitemap: https://aitodata.fi/sitemap.xml
